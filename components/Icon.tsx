@@ -26,6 +26,14 @@ const paths: Record<string, React.ReactNode> = {
       <path d="M3.5 4v4.5H8M12 8v4.5l3 1.8" />
     </>
   ),
+  blade: (
+    <>
+      <path d="M14.5 3.5 20.5 3.5 20.5 9.5 10 20 4 20 4 14Z" />
+      <path d="m8 12 4 4M4 20l3-3" />
+    </>
+  ),
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  download: <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="m6 6 12 12M18 6 6 18" />,
   sun: (
