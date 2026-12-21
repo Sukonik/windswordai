@@ -1,7 +1,7 @@
 // Minimal .xlsx writer (no dependencies): an OOXML workbook in a store-only zip. Strings are written as
 // inline text, so nothing is ever interpreted as a formula. Enough for Clio-style tabular imports.
 import { crc32 } from "node:zlib";
-import type { Table } from "./export.ts";
+export interface Table { name: string; rows: (string | number | boolean | null)[][] }
 
 const esc = (s: string) => s.replace(/[<>&"']/g, (c) => `&#${c.charCodeAt(0)};`).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
 const col = (i: number) => { let s = ""; for (let n = i + 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s; return s; };

@@ -1,0 +1,1033 @@
+{
+ "candidates": {
+  "Acme Corporation": {
+   "company": "Acme Corporation",
+   "contact_type": "company",
+   "display_name": "Acme Corporation",
+   "reason": "Folder name ends in 'CORPORATION', which looks like an organization."
+  },
+  "Alice Example": {
+   "contact_type": "person",
+   "display_name": "Alice Example",
+   "first_name": "Alice",
+   "last_name": "Example",
+   "reason": "Folder name is two or three capitalized words, like a person's name."
+  },
+  "Bob": null,
+  "City Planning Department": null,
+  "Dr. Jane Roe": {
+   "contact_type": "person",
+   "display_name": "Dr. Jane Roe",
+   "first_name": "Dr.",
+   "last_name": "Roe",
+   "reason": "Folder name is two or three capitalized words, like a person's name."
+  },
+  "Example LLC": {
+   "company": "Example LLC",
+   "contact_type": "company",
+   "display_name": "Example LLC",
+   "reason": "Folder name ends in 'LLC', which looks like an organization."
+  },
+  "Jones, Mary Ann": {
+   "contact_type": "person",
+   "display_name": "Mary Ann Jones",
+   "first_name": "Mary",
+   "last_name": "Jones",
+   "reason": "Folder name is in 'Last, First' form."
+  },
+  "Lee, A": null,
+  "Mary Ann Jones": {
+   "contact_type": "person",
+   "display_name": "Mary Ann Jones",
+   "first_name": "Mary",
+   "last_name": "Jones",
+   "reason": "Folder name is two or three capitalized words, like a person's name."
+  },
+  "Misc": null,
+  "O'Brien Pat": {
+   "contact_type": "person",
+   "display_name": "O'Brien Pat",
+   "first_name": "O'Brien",
+   "last_name": "Pat",
+   "reason": "Folder name is two or three capitalized words, like a person's name."
+  },
+  "Smith Matter": null,
+  "Smith, John": {
+   "contact_type": "person",
+   "display_name": "John Smith",
+   "first_name": "John",
+   "last_name": "Smith",
+   "reason": "Folder name is in 'Last, First' form."
+  },
+  "Zoning Board": null
+ },
+ "cases": {
+  "1": {
+   "added": {
+    "contact": 0,
+    "matter": 5
+   },
+   "records": [
+    {
+     "depth": 1,
+     "display_name": "2023",
+     "file_count": 1,
+     "flags": [
+      "numeric_only"
+     ],
+     "folder_path": "2023",
+     "id": "mc_59af9c699b9568db",
+     "kind": "matter",
+     "reason": "Folder '2023' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 1,
+     "display_name": "Archive",
+     "file_count": 1,
+     "flags": [
+      "ambiguous_name"
+     ],
+     "folder_path": "Archive",
+     "id": "mc_24a55f024f942d9b",
+     "kind": "matter",
+     "reason": "Folder 'Archive' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 1,
+     "display_name": "Clients",
+     "file_count": 12,
+     "flags": [],
+     "folder_path": "Clients",
+     "id": "mc_43268bd01b92e7db",
+     "kind": "matter",
+     "reason": "Folder 'Clients' holds 12 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 1,
+     "display_name": "Matters",
+     "file_count": 2,
+     "flags": [],
+     "folder_path": "Matters",
+     "id": "mc_5fa30f039532bd02",
+     "kind": "matter",
+     "reason": "Folder 'Matters' holds 2 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 1,
+     "display_name": "Misc",
+     "file_count": 1,
+     "flags": [
+      "ambiguous_name"
+     ],
+     "folder_path": "Misc",
+     "id": "mc_ea3e3627053c8729",
+     "kind": "matter",
+     "reason": "Folder 'Misc' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    }
+   ],
+   "summary": {
+    "approved_stale": 0,
+    "contact": {
+     "approved": 0,
+     "proposed": 0,
+     "rejected": 0
+    },
+    "matter": {
+     "approved": 0,
+     "proposed": 5,
+     "rejected": 0
+    },
+    "stale": 0
+   },
+   "total": 5
+  },
+  "2": {
+   "added": {
+    "contact": 9,
+    "matter": 19
+   },
+   "records": [
+    {
+     "company": "",
+     "contact_type": "person",
+     "depth": 2,
+     "display_name": "Boardwalk License",
+     "file_count": 1,
+     "first_name": "Boardwalk",
+     "flags": [
+      "duplicate_candidate"
+     ],
+     "folder_path": "Archive/Boardwalk License",
+     "id": "mc_57ac92f112f7d1ac",
+     "kind": "contact",
+     "last_name": "License",
+     "reason": "Folder name is two or three capitalized words, like a person's name.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "Acme Corporation",
+     "contact_type": "company",
+     "depth": 2,
+     "display_name": "Acme Corporation",
+     "file_count": 1,
+     "first_name": "",
+     "flags": [],
+     "folder_path": "Clients/Acme Corporation",
+     "id": "mc_ca787e2e4c16f869",
+     "kind": "contact",
+     "last_name": "",
+     "reason": "Folder name ends in 'CORPORATION', which looks like an organization.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "",
+     "contact_type": "person",
+     "depth": 2,
+     "display_name": "Alice Example",
+     "file_count": 1,
+     "first_name": "Alice",
+     "flags": [
+      "duplicate_candidate"
+     ],
+     "folder_path": "Clients/Alice Example",
+     "id": "mc_afb79d84cd405cb7",
+     "kind": "contact",
+     "last_name": "Example",
+     "reason": "Folder name is two or three capitalized words, like a person's name.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "",
+     "contact_type": "person",
+     "depth": 2,
+     "display_name": "Dr. Jane Roe",
+     "file_count": 1,
+     "first_name": "Dr.",
+     "flags": [],
+     "folder_path": "Clients/Dr. Jane Roe",
+     "id": "mc_a5b8da8b057f85a8",
+     "kind": "contact",
+     "last_name": "Roe",
+     "reason": "Folder name is two or three capitalized words, like a person's name.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "Example LLC",
+     "contact_type": "company",
+     "depth": 2,
+     "display_name": "Example LLC",
+     "file_count": 1,
+     "first_name": "",
+     "flags": [],
+     "folder_path": "Clients/Example LLC",
+     "id": "mc_c55a28086ef249cd",
+     "kind": "contact",
+     "last_name": "",
+     "reason": "Folder name ends in 'LLC', which looks like an organization.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "",
+     "contact_type": "person",
+     "depth": 2,
+     "display_name": "Mary Ann Jones",
+     "file_count": 1,
+     "first_name": "Mary",
+     "flags": [],
+     "folder_path": "Clients/Mary Ann Jones",
+     "id": "mc_d9d5201231f55ce6",
+     "kind": "contact",
+     "last_name": "Jones",
+     "reason": "Folder name is two or three capitalized words, like a person's name.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "",
+     "contact_type": "person",
+     "depth": 2,
+     "display_name": "O'Brien Pat",
+     "file_count": 1,
+     "first_name": "O'Brien",
+     "flags": [],
+     "folder_path": "Clients/O'Brien Pat",
+     "id": "mc_5bd6b9d9617ad5ec",
+     "kind": "contact",
+     "last_name": "Pat",
+     "reason": "Folder name is two or three capitalized words, like a person's name.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "",
+     "contact_type": "person",
+     "depth": 2,
+     "display_name": "John Smith",
+     "file_count": 1,
+     "first_name": "John",
+     "flags": [],
+     "folder_path": "Clients/Smith, John",
+     "id": "mc_33ee3ee2d45cfa75",
+     "kind": "contact",
+     "last_name": "Smith",
+     "reason": "Folder name is in 'Last, First' form.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "",
+     "contact_type": "person",
+     "depth": 2,
+     "display_name": "Boardwalk License",
+     "file_count": 2,
+     "first_name": "Boardwalk",
+     "flags": [
+      "duplicate_candidate"
+     ],
+     "folder_path": "Matters/Boardwalk License",
+     "id": "mc_bd8b85f120f45246",
+     "kind": "contact",
+     "last_name": "License",
+     "reason": "Folder name is two or three capitalized words, like a person's name.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 1,
+     "display_name": "2023",
+     "file_count": 1,
+     "flags": [
+      "numeric_only"
+     ],
+     "folder_path": "2023",
+     "id": "mc_59af9c699b9568db",
+     "kind": "matter",
+     "reason": "Folder '2023' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 1,
+     "display_name": "Archive",
+     "file_count": 1,
+     "flags": [
+      "ambiguous_name"
+     ],
+     "folder_path": "Archive",
+     "id": "mc_24a55f024f942d9b",
+     "kind": "matter",
+     "reason": "Folder 'Archive' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Boardwalk License",
+     "file_count": 1,
+     "flags": [
+      "duplicate_folder_name"
+     ],
+     "folder_path": "Archive/Boardwalk License",
+     "id": "mc_703f6760ebdf40bd",
+     "kind": "matter",
+     "reason": "Folder 'Archive/Boardwalk License' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 1,
+     "display_name": "Clients",
+     "file_count": 12,
+     "flags": [],
+     "folder_path": "Clients",
+     "id": "mc_43268bd01b92e7db",
+     "kind": "matter",
+     "reason": "Folder 'Clients' holds 12 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Acme Corporation",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Acme Corporation",
+     "id": "mc_8f46ff209de9bda2",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Acme Corporation' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "alice  example",
+     "file_count": 1,
+     "flags": [
+      "duplicate_folder_name",
+      "name_collision"
+     ],
+     "folder_path": "Clients/alice  example",
+     "id": "mc_22c8ac0c48755845",
+     "kind": "matter",
+     "reason": "Folder 'Clients/alice  example' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Alice Example",
+     "file_count": 1,
+     "flags": [
+      "duplicate_folder_name",
+      "name_collision"
+     ],
+     "folder_path": "Clients/Alice Example",
+     "id": "mc_e2c2454d40649544",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Alice Example' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Bob",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Bob",
+     "id": "mc_9ed0e6948779ae2f",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Bob' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "City Planning Department",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/City Planning Department",
+     "id": "mc_08f6d115e0911b1d",
+     "kind": "matter",
+     "reason": "Folder 'Clients/City Planning Department' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Dr. Jane Roe",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Dr. Jane Roe",
+     "id": "mc_ea8233d1625c08a9",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Dr. Jane Roe' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Example LLC",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Example LLC",
+     "id": "mc_fa5f0124b94b8e6b",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Example LLC' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Mary Ann Jones",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Mary Ann Jones",
+     "id": "mc_3f402d8bdb6403dc",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Mary Ann Jones' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "O'Brien Pat",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/O'Brien Pat",
+     "id": "mc_6a68a10573a479bf",
+     "kind": "matter",
+     "reason": "Folder 'Clients/O'Brien Pat' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Smith Matter",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Smith Matter",
+     "id": "mc_b24eb3925c0af57a",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Smith Matter' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Smith, John",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Smith, John",
+     "id": "mc_18d1af8a1e92fced",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Smith, John' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Zoning Board",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Zoning Board",
+     "id": "mc_1217d111372057af",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Zoning Board' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 1,
+     "display_name": "Matters",
+     "file_count": 2,
+     "flags": [],
+     "folder_path": "Matters",
+     "id": "mc_5fa30f039532bd02",
+     "kind": "matter",
+     "reason": "Folder 'Matters' holds 2 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Boardwalk License",
+     "file_count": 2,
+     "flags": [
+      "duplicate_folder_name"
+     ],
+     "folder_path": "Matters/Boardwalk License",
+     "id": "mc_6d7ec7c5a3ca6d01",
+     "kind": "matter",
+     "reason": "Folder 'Matters/Boardwalk License' holds 2 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 1,
+     "display_name": "Misc",
+     "file_count": 1,
+     "flags": [
+      "ambiguous_name"
+     ],
+     "folder_path": "Misc",
+     "id": "mc_ea3e3627053c8729",
+     "kind": "matter",
+     "reason": "Folder 'Misc' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    }
+   ],
+   "summary": {
+    "approved_stale": 0,
+    "contact": {
+     "approved": 0,
+     "proposed": 9,
+     "rejected": 0
+    },
+    "matter": {
+     "approved": 0,
+     "proposed": 19,
+     "rejected": 0
+    },
+    "stale": 0
+   },
+   "total": 28
+  },
+  "3": {
+   "added": {
+    "contact": 9,
+    "matter": 21
+   },
+   "records": [
+    {
+     "company": "",
+     "contact_type": "person",
+     "depth": 2,
+     "display_name": "Boardwalk License",
+     "file_count": 1,
+     "first_name": "Boardwalk",
+     "flags": [
+      "duplicate_candidate"
+     ],
+     "folder_path": "Archive/Boardwalk License",
+     "id": "mc_57ac92f112f7d1ac",
+     "kind": "contact",
+     "last_name": "License",
+     "reason": "Folder name is two or three capitalized words, like a person's name.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "Acme Corporation",
+     "contact_type": "company",
+     "depth": 2,
+     "display_name": "Acme Corporation",
+     "file_count": 1,
+     "first_name": "",
+     "flags": [],
+     "folder_path": "Clients/Acme Corporation",
+     "id": "mc_ca787e2e4c16f869",
+     "kind": "contact",
+     "last_name": "",
+     "reason": "Folder name ends in 'CORPORATION', which looks like an organization.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "",
+     "contact_type": "person",
+     "depth": 2,
+     "display_name": "Alice Example",
+     "file_count": 1,
+     "first_name": "Alice",
+     "flags": [
+      "duplicate_candidate"
+     ],
+     "folder_path": "Clients/Alice Example",
+     "id": "mc_afb79d84cd405cb7",
+     "kind": "contact",
+     "last_name": "Example",
+     "reason": "Folder name is two or three capitalized words, like a person's name.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "",
+     "contact_type": "person",
+     "depth": 2,
+     "display_name": "Dr. Jane Roe",
+     "file_count": 1,
+     "first_name": "Dr.",
+     "flags": [],
+     "folder_path": "Clients/Dr. Jane Roe",
+     "id": "mc_a5b8da8b057f85a8",
+     "kind": "contact",
+     "last_name": "Roe",
+     "reason": "Folder name is two or three capitalized words, like a person's name.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "Example LLC",
+     "contact_type": "company",
+     "depth": 2,
+     "display_name": "Example LLC",
+     "file_count": 1,
+     "first_name": "",
+     "flags": [],
+     "folder_path": "Clients/Example LLC",
+     "id": "mc_c55a28086ef249cd",
+     "kind": "contact",
+     "last_name": "",
+     "reason": "Folder name ends in 'LLC', which looks like an organization.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "",
+     "contact_type": "person",
+     "depth": 2,
+     "display_name": "Mary Ann Jones",
+     "file_count": 1,
+     "first_name": "Mary",
+     "flags": [],
+     "folder_path": "Clients/Mary Ann Jones",
+     "id": "mc_d9d5201231f55ce6",
+     "kind": "contact",
+     "last_name": "Jones",
+     "reason": "Folder name is two or three capitalized words, like a person's name.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "",
+     "contact_type": "person",
+     "depth": 2,
+     "display_name": "O'Brien Pat",
+     "file_count": 1,
+     "first_name": "O'Brien",
+     "flags": [],
+     "folder_path": "Clients/O'Brien Pat",
+     "id": "mc_5bd6b9d9617ad5ec",
+     "kind": "contact",
+     "last_name": "Pat",
+     "reason": "Folder name is two or three capitalized words, like a person's name.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "",
+     "contact_type": "person",
+     "depth": 2,
+     "display_name": "John Smith",
+     "file_count": 1,
+     "first_name": "John",
+     "flags": [],
+     "folder_path": "Clients/Smith, John",
+     "id": "mc_33ee3ee2d45cfa75",
+     "kind": "contact",
+     "last_name": "Smith",
+     "reason": "Folder name is in 'Last, First' form.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "company": "",
+     "contact_type": "person",
+     "depth": 2,
+     "display_name": "Boardwalk License",
+     "file_count": 2,
+     "first_name": "Boardwalk",
+     "flags": [
+      "duplicate_candidate"
+     ],
+     "folder_path": "Matters/Boardwalk License",
+     "id": "mc_bd8b85f120f45246",
+     "kind": "contact",
+     "last_name": "License",
+     "reason": "Folder name is two or three capitalized words, like a person's name.",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 1,
+     "display_name": "2023",
+     "file_count": 1,
+     "flags": [
+      "numeric_only"
+     ],
+     "folder_path": "2023",
+     "id": "mc_59af9c699b9568db",
+     "kind": "matter",
+     "reason": "Folder '2023' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 1,
+     "display_name": "Archive",
+     "file_count": 1,
+     "flags": [
+      "ambiguous_name"
+     ],
+     "folder_path": "Archive",
+     "id": "mc_24a55f024f942d9b",
+     "kind": "matter",
+     "reason": "Folder 'Archive' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Boardwalk License",
+     "file_count": 1,
+     "flags": [
+      "duplicate_folder_name"
+     ],
+     "folder_path": "Archive/Boardwalk License",
+     "id": "mc_703f6760ebdf40bd",
+     "kind": "matter",
+     "reason": "Folder 'Archive/Boardwalk License' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 1,
+     "display_name": "Clients",
+     "file_count": 12,
+     "flags": [],
+     "folder_path": "Clients",
+     "id": "mc_43268bd01b92e7db",
+     "kind": "matter",
+     "reason": "Folder 'Clients' holds 12 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Acme Corporation",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Acme Corporation",
+     "id": "mc_8f46ff209de9bda2",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Acme Corporation' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "alice  example",
+     "file_count": 1,
+     "flags": [
+      "duplicate_folder_name",
+      "name_collision"
+     ],
+     "folder_path": "Clients/alice  example",
+     "id": "mc_22c8ac0c48755845",
+     "kind": "matter",
+     "reason": "Folder 'Clients/alice  example' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Alice Example",
+     "file_count": 1,
+     "flags": [
+      "duplicate_folder_name",
+      "name_collision"
+     ],
+     "folder_path": "Clients/Alice Example",
+     "id": "mc_e2c2454d40649544",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Alice Example' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 3,
+     "display_name": "Pleadings",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Alice Example/Pleadings",
+     "id": "mc_89e987f00d6bc1cd",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Alice Example/Pleadings' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Bob",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Bob",
+     "id": "mc_9ed0e6948779ae2f",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Bob' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "City Planning Department",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/City Planning Department",
+     "id": "mc_08f6d115e0911b1d",
+     "kind": "matter",
+     "reason": "Folder 'Clients/City Planning Department' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Dr. Jane Roe",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Dr. Jane Roe",
+     "id": "mc_ea8233d1625c08a9",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Dr. Jane Roe' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Example LLC",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Example LLC",
+     "id": "mc_fa5f0124b94b8e6b",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Example LLC' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Mary Ann Jones",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Mary Ann Jones",
+     "id": "mc_3f402d8bdb6403dc",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Mary Ann Jones' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "O'Brien Pat",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/O'Brien Pat",
+     "id": "mc_6a68a10573a479bf",
+     "kind": "matter",
+     "reason": "Folder 'Clients/O'Brien Pat' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Smith Matter",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Smith Matter",
+     "id": "mc_b24eb3925c0af57a",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Smith Matter' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Smith, John",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Smith, John",
+     "id": "mc_18d1af8a1e92fced",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Smith, John' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Zoning Board",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Clients/Zoning Board",
+     "id": "mc_1217d111372057af",
+     "kind": "matter",
+     "reason": "Folder 'Clients/Zoning Board' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 1,
+     "display_name": "Matters",
+     "file_count": 2,
+     "flags": [],
+     "folder_path": "Matters",
+     "id": "mc_5fa30f039532bd02",
+     "kind": "matter",
+     "reason": "Folder 'Matters' holds 2 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 2,
+     "display_name": "Boardwalk License",
+     "file_count": 2,
+     "flags": [
+      "duplicate_folder_name"
+     ],
+     "folder_path": "Matters/Boardwalk License",
+     "id": "mc_6d7ec7c5a3ca6d01",
+     "kind": "matter",
+     "reason": "Folder 'Matters/Boardwalk License' holds 2 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 3,
+     "display_name": "Contracts",
+     "file_count": 1,
+     "flags": [],
+     "folder_path": "Matters/Boardwalk License/Contracts",
+     "id": "mc_48690b86d229f350",
+     "kind": "matter",
+     "reason": "Folder 'Matters/Boardwalk License/Contracts' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    },
+    {
+     "depth": 1,
+     "display_name": "Misc",
+     "file_count": 1,
+     "flags": [
+      "ambiguous_name"
+     ],
+     "folder_path": "Misc",
+     "id": "mc_ea3e3627053c8729",
+     "kind": "matter",
+     "reason": "Folder 'Misc' holds 1 file(s).",
+     "stale": false,
+     "status": "proposed"
+    }
+   ],
+   "summary": {
+    "approved_stale": 0,
+    "contact": {
+     "approved": 0,
+     "proposed": 9,
+     "rejected": 0
+    },
+    "matter": {
+     "approved": 0,
+     "proposed": 21,
+     "rejected": 0
+    },
+    "stale": 0
+   },
+   "total": 30
+  }
+ },
+ "paths": [
+  "Clients/Alice Example/Pleadings/a.pdf",
+  "Clients/alice  example/b.pdf",
+  "Clients/Smith, John/c.pdf",
+  "Clients/Example LLC/d.pdf",
+  "Clients/City Planning Department/e.pdf",
+  "Clients/Zoning Board/f.pdf",
+  "Misc/g.pdf",
+  "2023/h.pdf",
+  "Matters/Boardwalk License/i.pdf",
+  "Matters/Boardwalk License/Contracts/j.pdf",
+  "Archive/Boardwalk License/k.pdf",
+  "Clients/Mary Ann Jones/l.pdf",
+  "Clients/O'Brien Pat/m.pdf",
+  "Clients/Smith Matter/n.pdf",
+  "Clients/Acme Corporation/o.pdf",
+  "Clients/Bob/p.pdf",
+  "Clients/Dr. Jane Roe/q.pdf",
+  "loose.pdf"
+ ]
+}

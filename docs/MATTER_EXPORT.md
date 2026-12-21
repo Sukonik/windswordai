@@ -1,9 +1,21 @@
-# Matter and contact store + Clio export (BBAI port, step 1)
+# Matter and contact store + Clio-ready exports (BBAI port, step 1)
 
-Ported from the BBAI handoff spec (`matter_store.py`, `platform_exports.py`) as dependency-free TypeScript in `gateway/src/matters/`. Built from the written spec; the BBAI source was not available, so behavior should be compared against it.
+Ported from BlackBowAI (`Sukonik/blackbowai9` @ `e07ac6d`) as dependency-free TypeScript in `gateway/src/matters/`:
 
-- **Store** (`store.ts`): proposals start `proposed`; only a named human can approve/reject (analyze cannot). Ids derive from the exact source path; lookalike paths (case/spacing) stay separate and flagged. Stale records, explicit contact-matter links, one primary per matter, rename/edit, audit trail. `exportable()` = approved and not stale. Corrupt snapshots throw.
-- **Export** (`export.ts`): JSON is primary, `schema_version` "1.0", stable ids, `export_id` idempotency key (hash of content, independent of time), contacts deduplicated (email, else name+type; lowest id canonical, others listed as `aliases`), validation before anything is written. Client = primary contact, or the sole linked exportable contact; otherwise the matter goes to `review` (`no_client_link`, `ambiguous_client`, `client_not_exportable`, `lookalike_path`), never guessed. Corrupt store raises `PlatformExportError`.
-- **CSV / Excel** (`toCsv`, `xlsx.ts`): views of the same tables (contacts, matters, review). Cells starting with `= + - @` are prefixed with `'`; the xlsx writer uses inline strings only (no formulas).
+| BBAI | WindSwordAI |
+|---|---|
+| `backend/matter_store.py` | `store.ts`: same record shapes, ids (`mc_` + sha256(kind\|exact path)), flags, candidate rules, audit with before/after |
+| `backend/platform_exports.py` | `export.ts`: Clio's verbatim 14 + 31 column headers (also Lawcus, Filevine, iManage, Generic), validators, dedupe, data-quality pass, review workbook |
+| (new) | `buildJsonExport`: versioned JSON (primary), `export_id` idempotency key, validation before writing |
 
-Not done yet: persistence/DB, per-firm isolation, UI, the Clio field mapping (needs Clio's import/API spec: confirm file import vs API first), analyze/apply manifest, regression gate.
+## Fidelity
+`tests/fixtures/bbai-store-parity.json` and `bbai-export-parity.json` were produced by running BBAI's own `matter_store.py` and `platform_exports.py` on the same synthetic inputs. The tests require identical ids, names, flags and contact candidates at depth 1/2/3, identical preview counts and statuses, and **byte-identical CSV** for all five platforms and both kinds. Differences are deliberate: filenames use the `WindSwordAI_` prefix, and CSV cells that start like a formula (`= @`, or `+`/`-` followed by non-numeric text) get a leading `'`.
+
+## Rules kept
+Only approved, non-stale records export. A matter's client comes only from an explicit link (the primary contact, or the sole linked exportable contact); several links without a primary, or none, goes to review and is never guessed. A corrupt store raises `PlatformExportError` and nothing partial is written; CSV refuses to write a file with no ready rows. Analyze never approves; re-proposing never resets a decision.
+
+## JSON export (primary)
+`schema_version` "1.0"; `contacts` and `matters` hold ready rows in Clio's column names with stable store ids (`matters[].client_contact_id` always points at an exported contact; duplicates resolve to the kept one); `review`, `excluded` and `duplicates` explain everything held back; `export_id` is a hash of the content (time excluded) so re-imports never duplicate.
+
+## Not done
+Persistence (a database per firm; the store is a snapshot the caller saves), per-firm isolation, UI, `propose_from_manifest` from real uploads, and the manifest-derived legacy path. Clio's current import is file-based; whether to go through the Clio API is still the open question for the Clio contact.
