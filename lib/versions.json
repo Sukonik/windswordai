@@ -1,0 +1,177 @@
+{
+  "versions": [
+    {
+      "id": "pr03c-live-alpha",
+      "version": "PR 03C-live",
+      "name": "Live alpha server",
+      "date": "2026-12-21",
+      "commit": "77bca6c",
+      "pr": 30,
+      "summary": "A free, always-reachable server for real Google sign-in. One Render service serves the app and the gateway from a single https address; the Google client secret lives only in Render's environment.",
+      "highlights": [
+        "Render Free config and Docker build",
+        "Sign-in required from the first boot",
+        "Public demo stays on GitHub Pages"
+      ],
+      "screenshots": []
+    },
+    {
+      "id": "pr03c-handoff",
+      "version": "PR 03C-keys",
+      "name": "Credential handoff",
+      "date": "2026-09-30",
+      "commit": "897b3dd",
+      "pr": 29,
+      "summary": "Developer credentials go into GitHub repository secrets; a manual, read-only workflow reports only configured / missing and PASS / FAIL, never a value.",
+      "highlights": [
+        "Credential status workflow for six canonical secret names",
+        "Google check uses a deliberately fake code; invalid_grant means the pair is valid",
+        "Tests guard that no value is ever printed"
+      ],
+      "screenshots": []
+    },
+    {
+      "id": "pr03c",
+      "version": "PR 03C",
+      "name": "Sign in with Google + WindSword Connect",
+      "date": "2026-09-30",
+      "commit": "fbc871f",
+      "pr": 28,
+      "summary": "Hosted sign-in (identity only: openid, email, profile) with per-user data, and a schema-driven Settings → Connections screen where an administrator pastes credentials once and never sees them again.",
+      "highlights": [
+        "Authorization Code + PKCE, verified ID tokens, hashed server-side sessions",
+        "Per-user connections and audit; CSRF and origin checks",
+        "Connections screen: masked secrets, Save / Test / Remove, admin gate"
+      ],
+      "screenshots": [
+        "auth-login-390.png",
+        "auth-connections-sheet-390.png",
+        "auth-signed-in-1440.png"
+      ],
+      "dir": "pr03c"
+    },
+    {
+      "id": "pr03b",
+      "version": "PR 03B",
+      "name": "Account linking",
+      "date": "2026-09-29",
+      "commit": "99f3f1c",
+      "pr": 27,
+      "summary": "Connect AI providers with an account instead of a developer key: branded provider cards, a connect sheet, and a generic OAuth connector with refresh and revoke.",
+      "highlights": [
+        "Continue-with-provider flow, developer key as a fallback",
+        "Connect straight from the chat picker",
+        "Linked state shown in compare"
+      ],
+      "screenshots": [
+        "gateway-connect-sheet-390.png",
+        "gateway-connections-390.png",
+        "gateway-chat-linked-390.png"
+      ],
+      "dir": "pr03b"
+    },
+    {
+      "id": "pr03-hotfix",
+      "version": "PR 03.1",
+      "name": "Windows-safe local run",
+      "date": "2026-09-29",
+      "commit": "8be3ed9",
+      "pr": 26,
+      "summary": "One command works in PowerShell and cmd: cross-platform scripts, a Node version check and a LAN address banner.",
+      "highlights": [
+        "No POSIX-only env prefixes",
+        "Clear message on an old Node"
+      ],
+      "screenshots": []
+    },
+    {
+      "id": "pr03",
+      "version": "PR 03",
+      "name": "Provider gateway and Secure Local mode",
+      "date": "2026-09-29",
+      "commit": "cadd113",
+      "pr": 25,
+      "summary": "A single gateway sits between the app and every AI provider: one policy gate, an audit trail with no prompt text, encrypted credentials, streaming chat and side-by-side compare.",
+      "highlights": [
+        "Secure Local blocks cloud providers; protected content never leaves",
+        "Claude, OpenAI, Ollama and more behind one adapter contract",
+        "Compare runs two independent streams"
+      ],
+      "screenshots": [
+        "gateway-chat-mock-390.png",
+        "gateway-compare-390.png",
+        "gateway-connections-1440.png"
+      ],
+      "dir": "pr03"
+    },
+    {
+      "id": "pr02g",
+      "version": "PR 02G",
+      "name": "Swap, don't layer",
+      "date": "2026-09-29",
+      "commit": "48ae6f0",
+      "pr": 23,
+      "summary": "In chat the silver sword is replaced by the colour one while the assistant works, never drawn on top of it.",
+      "highlights": [
+        "Silver at rest, colour while working"
+      ],
+      "screenshots": []
+    },
+    {
+      "id": "pr02f",
+      "version": "PR 02F",
+      "name": "Icon pack",
+      "date": "2026-09-29",
+      "commit": "7a38ae2",
+      "pr": 22,
+      "summary": "Stone-style favicons and home-screen icons, with the silver mark waking to colour in chat.",
+      "highlights": [
+        "Dark charcoal stone icon set",
+        "Colour in the header, silver in chat"
+      ],
+      "screenshots": [
+        "icon-comparison.png"
+      ],
+      "dir": "pr02e"
+    },
+    {
+      "id": "pr02e",
+      "version": "PR 02E",
+      "name": "Buttons, search and chat awareness",
+      "date": "2026-09-29",
+      "commit": "45d335e",
+      "pr": 21,
+      "summary": "A full button and interaction pass, Cmd/Ctrl+K search, and a chat feed that knows where you are: it stays pinned to the latest message and offers a jump-to-latest button.",
+      "highlights": [
+        "Touch-sized buttons everywhere",
+        "Search the menu and recent chats",
+        "Jump to latest when you scroll up"
+      ],
+      "screenshots": [
+        "chat-feed-jump-latest-390x664.png",
+        "menu-search-390x664.png"
+      ],
+      "dir": "pr02e"
+    },
+    {
+      "id": "pr02d",
+      "version": "PR 02D",
+      "name": "Mobile-first rebuild and brand",
+      "date": "2026-09-29",
+      "commit": "c383d11",
+      "pr": 20,
+      "summary": "The responsive shell and the approved WindSwordAI brand system: dark and light themes, the canonical sword art, and a layout that works from a 320px phone to a wide desktop.",
+      "highlights": [
+        "Mobile menu sheet",
+        "Dark and light themes",
+        "Canonical brand assets and About page"
+      ],
+      "screenshots": [
+        "home-dark-390x844.png",
+        "menu-open-dark-390x844.png",
+        "about-dark-1440x1000.png"
+      ],
+      "dir": "pr02d"
+    }
+  ]
+}

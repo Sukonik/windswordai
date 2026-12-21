@@ -16,6 +16,7 @@ const primaryNav = [
 ] as const;
 
 const utilityNav = [
+  { label: "Versions", href: "/versions", icon: "history" },
   { label: "About", href: "/about", icon: "about" },
   { label: "Status", href: "/status", icon: "pulse" },
   { label: "Settings", href: "/settings", icon: "settings" },
