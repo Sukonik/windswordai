@@ -24,7 +24,8 @@
     "review:gateway": "node scripts/gateway-e2e.mjs",
     "fake-providers": "node scripts/fake-providers.mjs 9911",
     "review:auth": "node scripts/auth-e2e.mjs",
-    "review:local": "node scripts/local-e2e.mjs"
+    "review:local": "node scripts/local-e2e.mjs",
+    "build:app": "node scripts/build-app.mjs"
   },
   "dependencies": {
     "next": "16.3.5",
@@ -36,8 +37,10 @@
     "@types/node": "^24.3.0",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
+    "esbuild": "^0.28.2",
     "eslint": "^9.35.0",
     "eslint-config-next": "16.3.5",
+    "postject": "^1.0.0-alpha.6",
     "sharp": "^0.35.5",
     "typescript": "^5.9.2"
   }

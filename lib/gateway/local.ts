@@ -1,5 +1,5 @@
 // Browser client for the local folder tools (WindSwordAI Local). Talks only to the gateway on this computer.
-export interface LocalInfo { available: true; platform: string; home: string; csrfToken: string }
+export interface LocalInfo { available: true; platform: string; home: string; csrfToken: string; /** True in the downloadable app, which can be quit from the page. */ app?: boolean }
 export interface PlanRowView { id: string; from: string; to_folder: string; to_name: string; size: number; status: "pending" | "approved" | "excluded" }
 export interface PlanView {
   id: string; source_root: string; folder_name: string; options: { sort: "keep" | "by_type"; rename: "keep" | "tidy"; prefix: string };
@@ -25,6 +25,7 @@ export function createLocalClient(baseUrl: string) {
     async info(): Promise<LocalInfo | undefined> {
       try { const res = await fetch(`${base}/v1/local/info`); if (!res.ok) return undefined; const info = (await res.json()) as LocalInfo; csrf = info.csrfToken; return info; } catch { return undefined; }
     },
+    quit: () => call<{ ok: true }>("POST", "/v1/local/quit", {}),
     pick: (title: string) => call<PickResult>("POST", "/v1/local/pick-folder", { title }),
     check: (source: string, destination: string) => call<{ ok: boolean; message?: string }>("POST", "/v1/local/check", { source, destination }),
     plan: (source: string, o: { sort: string; rename: string; prefix: string }) => call<PlanView>("POST", "/v1/local/plan", { source, ...o }),
