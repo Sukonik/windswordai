@@ -1,3 +1,5 @@
+> **On the back burner (2026-12-21).** Deploys go back to GitHub Actions + GitHub Pages only. The Render config stays in the repo for later; nothing here is needed for the next deploy. The real, working product is WindSwordAI Local (see `docs/LOCAL_FILES_ENGINE.md`).
+
 # Live alpha: Render Free
 
 GitHub Pages stays the public demo. Render Free is the real alpha backend and Google login: one server serves the app and the gateway at `https://windswordai.onrender.com`.

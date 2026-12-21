@@ -49,7 +49,9 @@ See [`docs/RESPONSIVE_FIRST.md`](docs/RESPONSIVE_FIRST.md) for the required resp
 | GitHub Pages publishing + review artifacts, [Versions page](https://sukonik.github.io/windswordai/versions/) | ✅ Implemented |
 | Provider gateway: one policy gate, Secure Local mode, audit, compare ([PR 03](docs/PR03_GATEWAY.md)) | ✅ Implemented |
 | Account linking for AI providers ([PR 03B](docs/PR03B_ACCOUNT_LINKING.md)) | ✅ Implemented |
-| Sign in with Google, per-user data, Settings → Connections ([PR 03C](docs/PR03C_HOSTED_AUTH.md)) | ✅ Implemented · real-Google login still to be verified on the live alpha server |
+| Sign in with Google, per-user data, Settings → Connections ([PR 03C](docs/PR03C_HOSTED_AUTH.md)) | ✅ Implemented · optional; not needed for WindSwordAI Local · hosted alpha on the back burner |
+| Local folder copy (verified, approve-first) and the Migrate page ([local engine](docs/LOCAL_FILES_ENGINE.md)) | ✅ Implemented · in review · not yet run on macOS/Windows |
+| Sword Blade dashboard for the BBAI tool suite ([docs](docs/SWORD_BLADE.md)) | ✅ In review |
 | Matter + contact store and Clio-ready exports ([BBAI port 1](docs/MATTER_EXPORT.md)) | ✅ Core logic implemented · no UI or database yet |
 | Document sorting suite, online (upload-based) | 🧭 Next, ported from BlackBowAI |
 | Local + online AI switch, offline mode | 🧭 Next |
@@ -342,5 +344,5 @@ References to SOC 2, enterprise legal security practices, local-only processing,
 ## Developer quick start
 
 - **Run locally:** `npm run start:local`, then open http://localhost:8787 and use Settings → AI Connections. Details: [`docs/PR03_GATEWAY.md`](docs/PR03_GATEWAY.md).
-- **Sign-in and credentials:** [`docs/PR03C_HOSTED_AUTH.md`](docs/PR03C_HOSTED_AUTH.md), [`docs/GITHUB_SECRETS_HANDOFF.md`](docs/GITHUB_SECRETS_HANDOFF.md), [`docs/LIVE_ALPHA_RENDER.md`](docs/LIVE_ALPHA_RENDER.md).
+- **Sign-in and credentials:** [`docs/PR03C_HOSTED_AUTH.md`](docs/PR03C_HOSTED_AUTH.md), [`docs/GITHUB_SECRETS_HANDOFF.md`](docs/GITHUB_SECRETS_HANDOFF.md), [`docs/LIVE_ALPHA_RENDER.md`](docs/LIVE_ALPHA_RENDER.md) (Render hosting is on the back burner; deploys use GitHub Pages).
 - **Versions page:** add an entry to `lib/versions.json` after each merge ([`docs/VERSIONS.md`](docs/VERSIONS.md)).
