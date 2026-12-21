@@ -930,3 +930,28 @@ body[data-sheet-open="true"] { overflow: hidden; }
 .migrate__progress > div { height: 100%; background: var(--blue); transition: width .2s ease; }
 .migrate__progress > span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 650; }
 .migrate__summary { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 4px; }
+
+/* --- Sword Blade dashboard + sidebar sections --- */
+.blade__group { display: grid; gap: 10px; }
+.blade__label { margin: 10px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.blade__grid { display: grid; gap: 10px; }
+@media (min-width: 760px) { .blade__grid { grid-template-columns: 1fr 1fr; } }
+.blade__tile { display: grid; grid-template-columns: 44px 1fr; gap: 6px 14px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: inherit; min-height: 88px; }
+.blade__tile .badge { grid-column: 2; justify-self: start; }
+.blade__tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (hover: hover) { .blade__tile:hover { border-color: var(--blue); background: var(--surface-2); } }
+.blade__tile--soon { opacity: .86; }
+.blade__glyph { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--surface-3); font-size: 22px; color: var(--blue); }
+.blade__text { display: grid; gap: 2px; min-width: 0; }
+.blade__text small, .blade__engine small { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.blade__engines { display: grid; gap: 14px; }
+.blade__engine { display: grid; grid-template-columns: 44px 1fr; gap: 6px 14px; align-items: center; }
+.blade__engine > span:nth-child(2) { display: grid; gap: 2px; }
+.blade__engine .badge { grid-column: 2; justify-self: start; }
+.nav-emoji { display: inline-grid; place-items: center; width: 20px; font-size: 17px; line-height: 1; }
+.nav-section { display: grid; gap: 4px; }
+.nav-section > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 36px; margin: 8px 0 0; padding-right: 10px; }
+.nav-section > summary::-webkit-details-marker { display: none; }
+.nav-section > summary svg { transition: transform .15s ease; }
+.nav-section:not([open]) > summary svg { transform: rotate(-90deg); }
+.nav-section > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 8px; }

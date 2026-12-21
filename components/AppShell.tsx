@@ -8,10 +8,11 @@ import { useGateway } from "@/components/GatewayProvider";
 import { Icon } from "@/components/Icon";
 import { LoginGate } from "@/components/LoginGate";
 import { ThemeButton, ThemeSegment } from "@/components/ThemeToggle";
+import { BLADE_GROUPS, BLADE_TOOLS } from "@/lib/blade-tools";
 
 const primaryNav = [
   { label: "Chat", href: "/chat", icon: "chat" },
-  { label: "Migrate", href: "/migrate", icon: "folder" },
+  { label: "Sword Blade", href: "/sword-blade", icon: "blade" },
   { label: "Matters", href: "/matters", icon: "folder" },
   { label: "Night Studio", href: "/night-studio", icon: "spark" },
 ] as const;
@@ -29,11 +30,12 @@ const recentChats = [
   "Compare contract revisions",
 ];
 
-type NavItem = { label: string; href: string; icon: string };
+type NavItem = { label: string; href: string; icon: string; emoji?: string };
 
 const searchIndex: (NavItem & { kind: string })[] = [
   ...primaryNav.map((item) => ({ ...item, kind: "Page" })),
   ...utilityNav.map((item) => ({ ...item, kind: "Page" })),
+  ...BLADE_TOOLS.map((t) => ({ label: t.name, href: t.href, icon: t.icon ?? "spark", kind: "Tool" })),
   ...recentChats.map((label) => ({ label, href: "/chat", icon: "chat", kind: "Recent chat" })),
 ];
 
@@ -100,7 +102,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         href={item.href}
         aria-current={active ? "page" : undefined}
       >
-        <Icon name={item.icon} />
+        {item.emoji ? <span className="nav-emoji" aria-hidden="true">{item.emoji}</span> : <Icon name={item.icon} />}
         <span>{item.label}</span>
       </Link>
     );
@@ -246,6 +248,15 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <nav className="nav-group" aria-label="Primary">
                   {primaryNav.map((item) => <NavLink key={item.href} item={item} />)}
                 </nav>
+
+                {BLADE_GROUPS.map((group) => (
+                  <details key={group} className="nav-section" open={BLADE_TOOLS.some((t) => t.group === group && (pathname === t.href || pathname === `${t.href}/`)) || group === "Work"}>
+                    <summary className="section-label"><span>{group}</span><Icon name="chevron" size={14} /></summary>
+                    <nav className="nav-group" aria-label={group}>
+                      {BLADE_TOOLS.filter((t) => t.group === group).map((t) => <NavLink key={t.slug} item={{ label: t.name, href: t.href, icon: t.icon ?? "spark", emoji: t.emoji }} />)}
+                    </nav>
+                  </details>
+                ))}
 
                 <div className="history">
                   <p className="section-label">Recent</p>

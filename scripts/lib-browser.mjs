@@ -29,6 +29,8 @@ export const routes = [
   { name: "status", path: "/status/" },
   { name: "versions", path: "/versions/" },
   { name: "migrate", path: "/migrate/" },
+  { name: "sword-blade", path: "/sword-blade/" },
+  { name: "tool-gecko", path: "/tools/gecko/" },
 ];
 
 /** Open a page with the theme applied before first paint (persisted like a real visit). */
