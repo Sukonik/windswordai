@@ -28,6 +28,7 @@ export const routes = [
   { name: "settings", path: "/settings/" },
   { name: "status", path: "/status/" },
   { name: "versions", path: "/versions/" },
+  { name: "migrate", path: "/migrate/" },
 ];
 
 /** Open a page with the theme applied before first paint (persisted like a real visit). */

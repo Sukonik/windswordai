@@ -66,6 +66,13 @@ jobs:
           npm run review:gateway
           npm run review:auth
 
+      - name: Local folder tools E2E (WindSwordAI Local build)
+        run: |
+          cp -r out /tmp/out-demo
+          node scripts/build-local.mjs
+          npm run review:local
+          rm -rf out && mv /tmp/out-demo out
+
       - name: Upload review artifact
         uses: actions/upload-artifact@v4
         with:

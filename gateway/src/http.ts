@@ -8,6 +8,7 @@ import { AuthService, LoginError, buildCookie, parseCookies, type User } from ".
 import type { Gateway } from "./gateway.ts";
 import { sanitizeReturnTo } from "./oauth.ts";
 import type { createConnectApi } from "./connect/api.ts";
+import type { createLocalFilesApi } from "./local-files/api.ts";
 import { ProviderError } from "./types.ts";
 import type { ChatRequest, ExecutionMode } from "./types.ts";
 
@@ -27,6 +28,8 @@ export interface ServerOptions {
   auth?: AuthService;
   /** WindSword Connect: admin API behind Settings → Connections (connect/api.ts). */
   connect?: ReturnType<typeof createConnectApi>;
+  /** Folder tools for WindSwordAI Local (this computer only; never enabled when sign-in is required). */
+  local?: ReturnType<typeof createLocalFilesApi>;
 }
 
 const MIME: Record<string, string> = {
@@ -149,6 +152,7 @@ export function createHttpServer(opts: ServerOptions): Server {
       // Old setup addresses now live inside the app.
       if (url.pathname === "/setup" || url.pathname.startsWith("/setup/")) { res.writeHead(302, { location: "/settings/#connections" }).end(); return; }
       if (opts.connect && await opts.connect(req, res, url.pathname)) return;
+      if (opts.local && !liveAuth() && await opts.local(req, res, url.pathname)) return;
 
       // ---- WindSwordAI sign-in (Google). Identity only: openid email profile.
       if (url.pathname === "/auth/google/start" && req.method === "GET") {

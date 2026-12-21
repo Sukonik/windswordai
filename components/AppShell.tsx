@@ -11,6 +11,7 @@ import { ThemeButton, ThemeSegment } from "@/components/ThemeToggle";
 
 const primaryNav = [
   { label: "Chat", href: "/chat", icon: "chat" },
+  { label: "Migrate", href: "/migrate", icon: "folder" },
   { label: "Matters", href: "/matters", icon: "folder" },
   { label: "Night Studio", href: "/night-studio", icon: "spark" },
 ] as const;

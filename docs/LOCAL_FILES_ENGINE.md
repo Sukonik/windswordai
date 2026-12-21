@@ -11,3 +11,10 @@ Ported from BlackBowAI's `backend/crab_tracker.py` and `backend/folder_safety.py
 - Differences from BBAI: skips symlinks and OS junk (`.DS_Store`, `Thumbs.db`), keeps empty folders, falls back to an exclusive copy on filesystems without hardlinks (exFAT), and strips trailing dots/spaces from whole names.
 
 Not yet: HTTP routes and the native folder picker, the Sword Blade UI, classification tiers, OCR triage. See `docs/MATTER_EXPORT.md` for the matter/contact side.
+
+## Local API and the Migrate page (PR #35)
+`gateway/src/local-files/api.ts` exposes the engine at `/v1/local/*` and `/migrate` in the app drives it: pick or type a source and a destination, choose sorting and renaming, Analyze, review the plan (uncheck files to leave out), Approve and copy, then optionally Undo.
+
+Only WindSwordAI Local on this computer can use it: loopback socket, `localhost` Host header (DNS rebinding), same-origin Origin check and a per-process CSRF token. It is never enabled when hosted sign-in is required. Folders can't be system folders. The native folder chooser is Finder (osascript) on macOS, the Explorer dialog (PowerShell) on Windows, zenity/kdialog on Linux; typing a path always works.
+
+`npm run review:local` runs the real UI against the real local gateway on temporary folders (24 checks, also in CI).

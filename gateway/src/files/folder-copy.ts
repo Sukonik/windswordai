@@ -147,7 +147,7 @@ export function checkCopyTarget(sourceRoot: string, destParent: string, folderNa
 }
 
 /** Apply. Copies only approved rows into <destParent>/<folder name>, never overwriting (an existing folder gets a __1 suffix). */
-export async function applyFolderCopy(plan: Plan, destParent: string, tracker: CrabTracker, opts: { folderName?: string; runId?: string } = {}): Promise<ApplyResult> {
+export async function applyFolderCopy(plan: Plan, destParent: string, tracker: CrabTracker, opts: { folderName?: string; runId?: string; onProgress?: (done: number, total: number, current: string) => void } = {}): Promise<ApplyResult> {
   const folderName = sanitizeFilenameWindows(opts.folderName ?? plan.folder_name);
   const problem = checkCopyTarget(plan.source_root, destParent, folderName);
   if (problem) throw new Error(problem);
@@ -166,7 +166,9 @@ export async function applyFolderCopy(plan: Plan, destParent: string, tracker: C
   if (plan.options.sort === "keep") for (const d of plan.directories) { const target = join(destRoot, ...d.split("/")); if (isWithinRoot(target, destRoot)) checkDestinationWritable(target); }
 
   const result: ApplyResult = { run_id: runId, destination_folder: destRoot, copied: 0, skipped_not_approved: 0, review: 0, failed: 0, bytes_copied: 0, rows: [] };
+  let done = 0;
   for (const row of plan.rows) {
+    opts.onProgress?.(done++, plan.rows.length, row.source_relative_path);
     if (row.approval_status !== "approved") { result.skipped_not_approved++; result.rows.push({ id: row.id, source_relative_path: row.source_relative_path, status: "not_approved", reason: row.approval_status, destination_path: null }); continue; }
     const out = await tracker.verifiedCopy({
       fileId: row.file_id, source: join(plan.source_root, ...row.source_relative_path.split("/")), destRoot,
@@ -177,6 +179,7 @@ export async function applyFolderCopy(plan: Plan, destParent: string, tracker: C
     else if (out.status === "review") result.review++; else result.failed++;
     result.rows.push({ id: row.id, source_relative_path: row.source_relative_path, status: out.status, reason: out.reason, destination_path: out.finalPath });
   }
+  opts.onProgress?.(plan.rows.length, plan.rows.length, "");
   tracker.logEvent(`RUN-${runId}`, "run_finished", { run_id: runId, source_root: plan.source_root, destination_folder: destRoot, copied: result.copied, failed: result.failed, review: result.review, not_approved: result.skipped_not_approved });
   return result;
 }

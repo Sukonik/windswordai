@@ -9,6 +9,7 @@ import { Gateway } from "./src/gateway.ts";
 import { createHttpServer } from "./src/http.ts";
 import { CONNECTIONS, googleLogin } from "./src/connect/definitions.ts";
 import { createConnectApi } from "./src/connect/api.ts";
+import { createLocalFilesApi } from "./src/local-files/api.ts";
 import { ConnectStore } from "./src/connect/store.ts";
 import { OAuthManager, oauthConfigsFromEnv } from "./src/oauth.ts";
 import { createDefaultRegistry } from "./src/providers/index.ts";
@@ -61,6 +62,9 @@ const connect = createConnectApi({
   adminEmails: (env.WINDSWORD_ADMIN_EMAILS ?? "").split(","),
 });
 
+// Folder tools: only on this computer, and never when hosted sign-in is required.
+const local = createLocalFilesApi({ stateDir, audit, allowedOrigins: (env.WINDSWORD_ALLOWED_ORIGINS ?? "http://localhost:3000,http://127.0.0.1:3000").split(",").map((o) => o.trim()) });
+
 const registry = createDefaultRegistry();
 const oauthConfigs = oauthConfigsFromEnv(env, registry.list().map((a) => a.descriptor.id));
 
@@ -84,7 +88,7 @@ if (authMode === "required") {
 const staticDir = resolve(env.WINDSWORD_STATIC_DIR ?? "out");
 const origins = (env.WINDSWORD_ALLOWED_ORIGINS ?? "http://localhost:3000,http://127.0.0.1:3000,http://localhost:8787,http://127.0.0.1:8787").split(",").map((s) => s.trim());
 
-const server = createHttpServer({ gateway, auth, connect, host, port, token, allowedOrigins: origins, publicUrl, staticDir: existsSync(staticDir) ? staticDir : undefined });
+const server = createHttpServer({ gateway, auth, connect, local, host, port, token, allowedOrigins: origins, publicUrl, staticDir: existsSync(staticDir) ? staticDir : undefined });
 server.listen(port, host, () => {
   console.log(`\nWindSwordAI gateway listening on http://${host}:${port}`);
   if (host === "0.0.0.0" || host === "::") {
