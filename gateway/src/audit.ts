@@ -4,7 +4,7 @@ export interface AuditEvent {
   ts: string;
   /** Opaque WindSwordAI user id (never an email address). */
   userId?: string;
-  type: "policy.decision" | "chat.start" | "chat.end" | "chat.error" | "connection.added" | "connection.removed" | "connection.failed" | "auth.login" | "auth.login_failed" | "auth.logout" | "setup.connection_saved" | "setup.connection_tested" | "setup.connection_removed";
+  type: "policy.decision" | "chat.start" | "chat.end" | "chat.error" | "connection.added" | "connection.removed" | "connection.failed" | "auth.login" | "auth.login_failed" | "auth.logout" | "setup.connection_saved" | "setup.connection_tested" | "setup.connection_removed" | "files.plan" | "files.apply";
   sessionId?: string;
   compareGroupId?: string;
   providerId?: string;
