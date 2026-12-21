@@ -27,6 +27,7 @@ export const routes = [
   { name: "night-studio", path: "/night-studio/" },
   { name: "settings", path: "/settings/" },
   { name: "status", path: "/status/" },
+  { name: "versions", path: "/versions/" },
 ];
 
 /** Open a page with the theme applied before first paint (persisted like a real visit). */
