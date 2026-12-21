@@ -1,0 +1,84 @@
+# Builds the downloadable WindSwordAI Local app (macOS Apple Silicon + Intel, Windows, Linux) and smoke-tests each build.
+# Run it from the browser: Actions -> "WindSwordAI Local app" -> Run workflow. Download the zips from the run page.
+# Push a tag like local-v0.1.0 to also publish them on the Releases page.
+name: WindSwordAI Local app
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["local-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-14, label: mac-apple-silicon }
+          - { os: macos-13, label: mac-intel }
+          - { os: windows-latest, label: windows }
+          - { os: ubuntu-latest, label: linux }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the app
+        run: node scripts/build-app.mjs
+        env:
+          WINDSWORD_APP_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '0.0.0-dev' }}
+
+      - name: Smoke test (start it, check it serves the app and the folder tools, quit it)
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then BIN="build/app/WindSwordAI Local.app/Contents/MacOS/windsword";
+          elif [ "$RUNNER_OS" = "Windows" ]; then BIN="build/app/WindSwordAI Local/WindSwordAI Local.exe";
+          else BIN="build/app/WindSwordAI Local/windsword"; fi
+          export WINDSWORD_PORT=8791 WINDSWORD_IDLE_MINUTES=5
+          "$BIN" > app.log 2>&1 &
+          for i in $(seq 1 40); do curl -fsS http://localhost:8791/v1/health >/dev/null 2>&1 && break; sleep 1; done
+          curl -fsS http://localhost:8791/v1/health | grep -q windsword-gateway
+          curl -fsS http://localhost:8791/migrate/ | grep -qi "migrate"
+          INFO=$(curl -fsS http://localhost:8791/v1/local/info); echo "$INFO" | grep -q '"app":true'
+          TOKEN=$(echo "$INFO" | sed -E 's/.*"csrfToken":"([^"]+)".*/\1/')
+          curl -fsS -X POST -H "x-csrf-token: $TOKEN" http://localhost:8791/v1/local/quit
+          sleep 2
+          ! curl -fsS -m 2 http://localhost:8791/v1/health >/dev/null 2>&1
+          cat app.log
+
+      - name: Zip
+        shell: bash
+        run: |
+          mkdir -p dist
+          NAME="WindSwordAI-Local-${{ matrix.label }}"
+          if [ "$RUNNER_OS" = "macOS" ]; then ditto -c -k --keepParent "build/app/WindSwordAI Local.app" "dist/$NAME.zip";
+          elif [ "$RUNNER_OS" = "Windows" ]; then powershell -NoProfile -Command "Compress-Archive -Path 'build/app/WindSwordAI Local' -DestinationPath 'dist/$NAME.zip'";
+          else (cd build/app && zip -qr "../../dist/$NAME.zip" "WindSwordAI Local"); fi
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WindSwordAI-Local-${{ matrix.label }}
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${{ github.ref_name }}" dist/*.zip --repo "${{ github.repository }}" --title "WindSwordAI Local ${{ github.ref_name }}" --notes "Unsigned preview build. Mac: unzip, then right-click the app and choose Open the first time. Windows: More info, then Run anyway. Your files are only copied, never changed."

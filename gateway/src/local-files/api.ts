@@ -19,6 +19,9 @@ export interface LocalApiOptions {
   allowedOrigins?: string[];
   /** Test hook. */
   picker?: (title: string) => Promise<PickResult>;
+  /** Running as the downloadable app: the page may offer a Quit button. */
+  appMode?: boolean;
+  onQuit?: () => void;
 }
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
@@ -69,18 +72,24 @@ export function createLocalFilesApi(opts: LocalApiOptions) {
     return { id, source_root: plan.source_root, folder_name: plan.folder_name, options: plan.options, totals: plan.totals, approval: by, skipped: plan.skipped.slice(0, 200), skipped_count: plan.skipped.length, rows_truncated: plan.rows.length > MAX_ROWS_SENT, rows: plan.rows.slice(0, MAX_ROWS_SENT).map((r) => ({ id: r.id, from: r.source_relative_path, to_folder: r.suggested_folder, to_name: r.suggested_filename, size: r.size, status: r.approval_status })) };
   };
 
-  return async function handle(req: IncomingMessage, res: ServerResponse, pathname: string): Promise<boolean> {
+  const handle = async function handle(req: IncomingMessage, res: ServerResponse, pathname: string): Promise<boolean> {
     if (!pathname.startsWith("/v1/local/")) return false;
     if (!isLocalRequest(req)) return fail(res, 403, "local_only", "Folder tools only work in WindSwordAI Local, on this computer."), true;
     const route = pathname.slice("/v1/local/".length).replace(/\/+$/, "");
     const method = req.method ?? "GET";
     try {
-      if (route === "info" && method === "GET") return send(res, 200, { available: true, platform: platform(), home: homedir(), csrfToken: csrf }), true;
+      if (route === "info" && method === "GET") return send(res, 200, { available: true, platform: platform(), home: homedir(), csrfToken: csrf, app: Boolean(opts.appMode) }), true;
       if (method !== "GET") {
         const origin = req.headers.origin;
         const sameOrigin = origin === `http://${req.headers.host}`;
         if (origin && !sameOrigin && !allowed.has(origin)) return fail(res, 403, "bad_origin", "Request origin not allowed."), true;
         if (!safeEqual(String(req.headers["x-csrf-token"] ?? ""), csrf)) return fail(res, 403, "csrf", "Please reload the page and try again."), true;
+      }
+      if (route === "quit" && method === "POST") {
+        if (!opts.appMode || !opts.onQuit) return fail(res, 400, "not_app", "Quit is only available in the WindSwordAI Local app."), true;
+        send(res, 200, { ok: true });
+        setTimeout(() => opts.onQuit?.(), 200);
+        return true;
       }
       if (route === "pick-folder" && method === "POST") {
         const body = await readJson(req);
@@ -150,4 +159,6 @@ export function createLocalFilesApi(opts: LocalApiOptions) {
       return fail(res, 400, "failed", message.length > 300 ? "Something went wrong." : message), true;
     }
   };
+  /** True while a copy is running, so the app never shuts itself down mid-copy. */
+  return Object.assign(handle, { busy: () => [...jobs.values()].some((j) => j.state === "running") });
 }

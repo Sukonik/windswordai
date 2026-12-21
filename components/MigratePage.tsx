@@ -12,7 +12,8 @@ export function MigratePage() {
   const { status } = useGateway();
   const url = status.state === "connected" ? status.url : undefined;
   const client = useMemo(() => (url ? createLocalClient(url) : undefined), [url]);
-  const [probe, setProbe] = useState<{ client: unknown; ok: boolean }>();
+  const [probe, setProbe] = useState<{ client: unknown; ok: boolean; app: boolean }>();
+  const [quit, setQuit] = useState(false);
   const [source, setSource] = useState("");
   const [dest, setDest] = useState("");
   const [sort, setSort] = useState<"keep" | "by_type">("keep");
@@ -30,7 +31,7 @@ export function MigratePage() {
   useEffect(() => {
     if (!client) return;
     let live = true;
-    client.info().then((i) => { if (live) setProbe({ client, ok: Boolean(i) }); });
+    client.info().then((i) => { if (live) setProbe({ client, ok: Boolean(i), app: Boolean(i?.app) }); });
     return () => { live = false; };
   }, [client]);
   // No gateway at all (the public demo) means no folder tools; otherwise wait for the probe.
@@ -183,6 +184,11 @@ export function MigratePage() {
               <p className="sheet__note">New folder: <code>{result.destination_folder}</code><br />Your original folder was not changed.</p>
               <div className="btn-row"><button type="button" className="btn btn--danger" onClick={undo} disabled={busy !== ""}>{busy === "undo" ? "Removing…" : "Undo this copy"}</button></div>
             </div>
+          )}
+          {probe?.app && (
+            <p className="sheet__note migrate__quit">
+              {quit ? "WindSwordAI Local has closed. You can close this tab." : <>Finished for now? <button type="button" className="link-button" onClick={() => { void client?.quit().then(() => setQuit(true)).catch(() => setQuit(false)); }}>Quit WindSwordAI Local</button></>}
+            </p>
           )}
         </>
       )}
