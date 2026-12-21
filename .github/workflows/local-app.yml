@@ -81,4 +81,5 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "${{ github.ref_name }}" dist/*.zip --repo "${{ github.repository }}" --title "WindSwordAI Local ${{ github.ref_name }}" --notes "Unsigned preview build. Mac: unzip, then right-click the app and choose Open the first time. Windows: More info, then Run anyway. Your files are only copied, never changed."
+        run: |
+          gh release create "${{ github.ref_name }}" dist/*.zip --repo "${{ github.repository }}" --title "WindSwordAI Local ${{ github.ref_name }}" --notes "Unsigned preview build. Mac - unzip, then right-click the app and choose Open the first time. Windows - choose More info, then Run anyway. Your files are only copied, never changed."
