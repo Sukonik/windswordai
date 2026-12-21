@@ -1,6 +1,40 @@
 {
   "versions": [
     {
+      "id": "versions-page",
+      "version": "Versions",
+      "name": "Release ledger",
+      "date": "2026-12-21",
+      "commit": "18bfe59",
+      "pr": 32,
+      "summary": "This page: every release newest first, with what changed, screenshots, and links to the exact pull request and source commit. Modelled on CodeMark's versions page.",
+      "highlights": [
+        "Driven by one catalog file",
+        "Screenshot strip per release",
+        "Sidebar entry and mobile-first layout"
+      ],
+      "screenshots": [
+        "versions-390.png",
+        "versions-1440.png"
+      ],
+      "dir": "versions-page"
+    },
+    {
+      "id": "bbai-port-1",
+      "version": "BBAI port 1",
+      "name": "Matters, contacts and Clio export",
+      "date": "2026-12-21",
+      "commit": "8b14df7",
+      "pr": 31,
+      "summary": "The first piece of BlackBowAI moves into WindSwordAI: the matter and contact store and platform-ready exports, ported from BBAI's own code. Clio's exact 14 and 31 column headers, plus a new versioned JSON export.",
+      "highlights": [
+        "Only approved, non-stale records export; a client comes only from an explicit link",
+        "Output checked against BBAI's own Python: CSV byte-identical for 5 platforms",
+        "JSON export with stable ids and an idempotency key so re-imports never duplicate"
+      ],
+      "screenshots": []
+    },
+    {
       "id": "pr03c-live-alpha",
       "version": "PR 03C-live",
       "name": "Live alpha server",

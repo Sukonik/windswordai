@@ -4,7 +4,7 @@
 
 ### 🌐 [Open the live WindSwordAI demo](https://sukonik.github.io/windswordai/)
 
-**Status:** Live on GitHub Pages · HTTPS enabled · mobile/web-first interface under active refinement
+**Status:** Live demo on GitHub Pages · real Google sign-in and provider gateway built · BlackBowAI's core is being brought in (see [The BlackBowAI pivot](#the-blackbowai-pivot))
 
 > **Open by code. Private by data.**
 
@@ -23,6 +23,7 @@ The current public site is a **synthetic-data interface demo**. It is intentiona
 | 🪽 **About** | [Open About WindSwordAI](https://sukonik.github.io/windswordai/about/) |
 | 📊 **Status** | [Open build status](https://sukonik.github.io/windswordai/status/) |
 | ⚙️ **Settings** | [Open Settings](https://sukonik.github.io/windswordai/settings/) |
+| 🕘 **Versions** | [Every release, with screenshots](https://sukonik.github.io/windswordai/versions/) |
 
 ### 🧪 Review + publish
 
@@ -44,10 +45,14 @@ See [`docs/RESPONSIVE_FIRST.md`](docs/RESPONSIVE_FIRST.md) for the required resp
 
 | Layer | Status |
 | --- | --- |
-| Next.js + TypeScript foundation | ✅ Implemented |
-| Responsive chat shell / dark + light themes | ✅ Implemented · mobile/web-first hardening in PR 02C |
-| GitHub Pages publishing + review artifacts | ✅ Implemented |
-| Secure provider gateway / real model runtime | 🧭 PR 03 |
+| Next.js + TypeScript foundation, responsive shell, dark + light themes | ✅ Implemented |
+| GitHub Pages publishing + review artifacts, [Versions page](https://sukonik.github.io/windswordai/versions/) | ✅ Implemented |
+| Provider gateway: one policy gate, Secure Local mode, audit, compare ([PR 03](docs/PR03_GATEWAY.md)) | ✅ Implemented |
+| Account linking for AI providers ([PR 03B](docs/PR03B_ACCOUNT_LINKING.md)) | ✅ Implemented |
+| Sign in with Google, per-user data, Settings → Connections ([PR 03C](docs/PR03C_HOSTED_AUTH.md)) | ✅ Implemented · real-Google login still to be verified on the live alpha server |
+| Matter + contact store and Clio-ready exports ([BBAI port 1](docs/MATTER_EXPORT.md)) | ✅ Core logic implemented · no UI or database yet |
+| Document sorting suite, online (upload-based) | 🧭 Next, ported from BlackBowAI |
+| Local + online AI switch, offline mode | 🧭 Next |
 | Secure document + image loaders | 🧭 PR 04 |
 | LQ.AI retrieval + citations | 🧭 PR 05 |
 | Matter workspace | 🧭 PR 06 |
@@ -55,7 +60,32 @@ See [`docs/RESPONSIVE_FIRST.md`](docs/RESPONSIVE_FIRST.md) for the required resp
 | Document Repair 2.0 / OCR 3.0 | 🧭 PR 08–09 |
 | Harvey LAB-style sandbox + evaluation | 🧭 PR 10 |
 
-WindSwordAI is designed as a sibling project to **BlackBowAI**: BlackBowAI focuses on records, migration, classification, search, and document operations; WindSwordAI focuses on secure AI chat, reasoning, research, drafting, and document intelligence.
+## The BlackBowAI pivot
+
+**BlackBowAI (BBAI)** is a local desktop app that sorts large legal document archives for a municipal counsel office. WindSwordAI is now where that work continues: BBAI's core is being ported into WindSwordAI's web interface instead of being rebuilt, so one product covers both document operations and secure AI.
+
+What this means in practice:
+
+- **One sleek web interface.** The same responsive WindSwordAI app (phone, tablet, desktop) becomes the front end for document sorting, matter and contact records, exports and AI chat.
+- **Local and web AI, your choice.** One provider interface with three modes: **local-only** (for example Ollama on the user's own machine), **online** (a hosted model through the gateway), and **hybrid** (escalate only low-confidence files). Local-only stays a first-class mode, and a firm can require it. The gateway's policy already blocks protected content from reaching a cloud provider.
+- **Internet for the app, not for your documents.** The application is delivered over the web, so it loads and updates online. Looking at, searching and working with documents and files does not have to need the internet: files stay in local storage on the user's own machine, and with local AI (for example Ollama) users can keep working offline through the same web interface. The online AI option is a choice, not a requirement. *This is the direction, not yet built:* today the demo is online with synthetic data; offline use needs the app cached for offline start (a PWA) plus a local gateway or small helper, and lightweight in-browser models are being evaluated as a first tier for simple tasks.
+- **Frameworks, not one-offs.** Reusable pieces such as the provider gateway, WindSword Connect (credentials and service connections set up from the browser), and the matter/contact store are built as frameworks that later features share.
+- **BBAI's safety rules carry over.** Analyze and apply stay two separate steps; only human-approved rows move forward; originals are never modified and nothing is overwritten; the audit trail is never optional; risk flags are advisory except real errors and low confidence.
+
+### What has been ported so far
+
+| BBAI piece | In WindSwordAI |
+| --- | --- |
+| Matter and contact store (`matter_store.py`) | ✅ [`gateway/src/matters/store.ts`](gateway/src/matters/store.ts) |
+| Platform exports for Clio and others (`platform_exports.py`) | ✅ [`gateway/src/matters/export.ts`](gateway/src/matters/export.ts), plus a versioned JSON export. Output is checked against BBAI's own code (byte-identical CSV). See [`docs/MATTER_EXPORT.md`](docs/MATTER_EXPORT.md) |
+| Classification tiers (rules → local model → cross-checks → fingerprint) | 🧭 Planned, with a hosted-model tier alongside local |
+| Audit trail (CTT event model) | 🧭 Planned (the gateway already keeps a no-secrets audit) |
+| OCR triage (Swordfish Speed) and document packets | 🧭 Planned |
+| Regression gate (Golden corpora) | 🧭 Planned |
+
+BlackBowAI itself continues as the local desktop edition. Not yet decided: whether firms upload documents or connect to their storage, how hosted AI handles privileged documents (retention, residency, forced local-only), and whether Clio is fed by file import or its API.
+
+WindSwordAI remains an independent open project that also draws on open-source legal AI work (see Open-Source Research below).
 
 > **Development note:** Security and architecture items below describe project requirements and implementation targets unless specifically marked as complete.
 
@@ -279,18 +309,7 @@ https://github.com/Open-Legal-Products/mike
 
 ## Relationship to BlackBowAI
 
-The projects intentionally solve different problems:
-
-| BlackBowAI | WindSwordAI |
-| --- | --- |
-| File migration | AI conversation |
-| Classification | Document reasoning |
-| Archive search | Grounded Q&A |
-| Review queues | Drafting |
-| Migration reports | Legal research |
-| Records operations | Matter-aware AI |
-
-A future BlackBowAI interface may provide an **Open in WindSwordAI** action without making WindSwordAI a hard dependency.
+BlackBowAI and WindSwordAI started as siblings: BlackBowAI for records, migration, classification and search; WindSwordAI for secure AI chat, reasoning, research and drafting. They are now converging. See [The BlackBowAI pivot](#the-blackbowai-pivot). BlackBowAI remains the local desktop edition.
 
 ## Visual Direction
 
@@ -320,6 +339,8 @@ See [LICENSE](LICENSE).
 WindSwordAI is under active development and should not currently be treated as a certified legal-security or compliance product.
 
 References to SOC 2, enterprise legal security practices, local-only processing, or comparable controls describe design goals unless and until those controls are implemented, tested, documented, and independently assessed.
-## Provider gateway (PR 03)
+## Developer quick start
 
-Chat runs through a provider-neutral gateway with a single policy gate. See [`docs/PR03_GATEWAY.md`](docs/PR03_GATEWAY.md). Quick start: `npm run start:local`, then Settings → AI Connections.
+- **Run locally:** `npm run start:local`, then open http://localhost:8787 and use Settings → AI Connections. Details: [`docs/PR03_GATEWAY.md`](docs/PR03_GATEWAY.md).
+- **Sign-in and credentials:** [`docs/PR03C_HOSTED_AUTH.md`](docs/PR03C_HOSTED_AUTH.md), [`docs/GITHUB_SECRETS_HANDOFF.md`](docs/GITHUB_SECRETS_HANDOFF.md), [`docs/LIVE_ALPHA_RENDER.md`](docs/LIVE_ALPHA_RENDER.md).
+- **Versions page:** add an entry to `lib/versions.json` after each merge ([`docs/VERSIONS.md`](docs/VERSIONS.md)).
