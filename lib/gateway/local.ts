@@ -4,7 +4,7 @@ export interface PlanRowView { id: string; from: string; to_folder: string; to_n
 export interface PlanView {
   id: string; source_root: string; folder_name: string; options: { sort: "keep" | "by_type"; rename: "keep" | "tidy"; prefix: string };
   totals: { files: number; bytes: number; directories: number }; approval: { pending: number; approved: number; excluded: number };
-  skipped: { path: string; reason: string }[]; skipped_count: number; rows_truncated: boolean; rows: PlanRowView[];
+  skipped: { path: string; reason: string }[]; skipped_count: number; skipped_by_reason: Record<string, number>; rows_truncated: boolean; rows: PlanRowView[];
 }
 export interface ApplyResultView { run_id: string; destination_folder: string; copied: number; skipped_not_approved: number; review: number; failed: number; bytes_copied: number; rows: { id: string; source_relative_path: string; status: string; reason: string; destination_path: string | null }[] }
 export interface JobView { id: string; state: "running" | "done" | "error"; done: number; total: number; current: string; result?: ApplyResultView; error?: string }

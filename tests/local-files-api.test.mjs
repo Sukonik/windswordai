@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { request } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -43,6 +43,8 @@ test("end to end through the API: analyze, approve, apply, progress, result; the
   const plan = await w.call("POST", "/v1/local/plan", { source: w.src, sort: "keep" }, { csrf: c });
   assert.equal(plan.status, 200);
   assert.equal(plan.json.totals.files, 2);
+  assert.deepEqual(plan.json.skipped_by_reason, {}, "nothing skipped in this folder");
+  assert.equal(plan.json.skipped_count, 0);
   assert.deepEqual(plan.json.approval, { pending: 2, approved: 0, excluded: 0 });
   assert.equal(existsSync(join(w.dest, "Smith Matter")), false, "analyze creates nothing at the destination");
 
@@ -112,4 +114,14 @@ test("folder tools are switched off when hosted sign-in is required", async (t) 
   const r = await w.call("GET", "/v1/local/info");
   assert.notEqual(r.status, 200);
   assert.ok(!r.text.includes("csrfToken"));
+});
+
+test("the count check names every skipped item and why, so the totals can be reconciled", async (t) => {
+  const w = await world(); t.after(w.close);
+  writeFileSync(join(w.src, ".DS_Store"), "junk"); writeFileSync(join(w.src, "Thumbs.db"), "junk");
+  symlinkSync(join(w.src, "a.pdf"), join(w.src, "alias.pdf"));
+  const plan = (await w.call("POST", "/v1/local/plan", { source: w.src }, { csrf: await w.csrf() })).json;
+  assert.equal(plan.totals.files + plan.skipped_count, 5, "files + skipped = everything found");
+  assert.deepEqual(plan.skipped_by_reason, { "operating system file": 2, "shortcut/symlink: not followed": 1 });
+  assert.deepEqual(plan.skipped.map((k) => k.path).sort(), [".DS_Store", "Thumbs.db", "alias.pdf"]);
 });

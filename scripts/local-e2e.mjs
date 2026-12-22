@@ -51,7 +51,11 @@ try {
     await page.getByRole("button", { name: /Analyze/ }).click();
     await page.getByRole("heading", { name: /Plan: Smith Matter/ }).waitFor();
     check(`${t} Analyze copied nothing`, !existsSync(join(dest, "Smith Matter")));
-    check(`${t} the plan shows tidy names and skips system files`, (await page.getByText("Complaint FINAL v2.pdf").count()) === 1 && /1 item was skipped/.test(await page.locator(".migrate").innerText()));
+    check(`${t} the plan shows tidy names`, (await page.getByText("Complaint FINAL v2.pdf").count()) === 1);
+    const countText = await page.getByRole("group", { name: "Count check" }).innerText();
+    check(`${t} the count check adds up and names what was skipped`, /found 4 items/.test(countText) && /3 files ready/.test(countText) && /1 skipped: operating system file/.test(countText), countText);
+    await page.getByText("See every skipped item").click();
+    check(`${t} every skipped item is listed with its reason`, (await page.getByRole("region", { name: "Skipped items" }).innerText()).includes(".DS_Store"));
     await page.screenshot({ path: `review/screenshots/migrate-plan-${vp.tag}.png` });
 
     await page.getByLabel("Copy Pleadings/notes.txt").uncheck();

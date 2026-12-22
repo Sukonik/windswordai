@@ -7,6 +7,16 @@ import { LocalError, createLocalClient, type ApplyResultView, type JobView, type
 const fmtBytes = (n: number) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : n < 1073741824 ? `${(n / 1048576).toFixed(1)} MB` : `${(n / 1073741824).toFixed(2)} GB`);
 const SHOWN = 200;
 
+/** A plain CSV of every planned file and every skipped item, so the counts can be checked against Finder or Explorer. */
+function downloadList(plan: PlanView) {
+  const cell = (v: string | number) => { let t = String(v); if (/^[=+\-@\t\r]/.test(t)) t = `'${t}`; return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+  const lines = [["status", "path", "copies to", "size_bytes", "note"], ...plan.rows.map((r) => ["to copy", r.from, `${r.to_folder ? `${r.to_folder}/` : ""}${r.to_name}`, r.size, ""]), ...plan.skipped.map((k) => ["skipped", k.path, "", "", k.reason])];
+  const blob = new Blob([`${lines.map((l) => l.map(cell).join(",")).join("\n")}\n`], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `${plan.folder_name}-count-check.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 /** Migrate: copy a folder into another folder on this computer. Analyze first, approve, then copy. Originals are never changed. */
 export function MigratePage() {
   const { status } = useGateway();
@@ -150,7 +160,24 @@ export function MigratePage() {
           {plan && !result && (
             <div className="panel">
               <h2>Plan: {plan.folder_name}</h2>
-              <p className="sheet__note">{plan.totals.files} file{plan.totals.files === 1 ? "" : "s"} ({fmtBytes(plan.totals.bytes)}) in {plan.totals.directories} folder{plan.totals.directories === 1 ? "" : "s"}.{plan.skipped_count ? ` ${plan.skipped_count} item${plan.skipped_count === 1 ? " was" : "s were"} skipped (shortcuts and system files).` : ""}</p>
+              <div className="migrate__count" role="group" aria-label="Count check">
+                <p><strong>Count check</strong> · found {plan.totals.files + plan.skipped_count} item{plan.totals.files + plan.skipped_count === 1 ? "" : "s"} in {plan.totals.directories} folder{plan.totals.directories === 1 ? "" : "s"} ({fmtBytes(plan.totals.bytes)} of files)</p>
+                <ul>
+                  <li><strong>{plan.totals.files}</strong> file{plan.totals.files === 1 ? "" : "s"} ready to review below</li>
+                  {Object.entries(plan.skipped_by_reason).map(([reason, n]) => <li key={reason}><strong>{n}</strong> skipped: {reason}</li>)}
+                </ul>
+                {plan.skipped_count > 0 && (
+                  <details>
+                    <summary>See every skipped item</summary>
+                    <div className="migrate__table" role="region" aria-label="Skipped items" tabIndex={0}>
+                      <table><thead><tr><th scope="col">Item</th><th scope="col">Why it was skipped</th></tr></thead>
+                        <tbody>{plan.skipped.map((k) => <tr key={k.path}><td>{k.path}</td><td>{k.reason}</td></tr>)}</tbody></table>
+                    </div>
+                    {plan.skipped_count > plan.skipped.length && <p className="sheet__note">Showing the first {plan.skipped.length} of {plan.skipped_count}.</p>}
+                  </details>
+                )}
+                <button type="button" className="link-button" onClick={() => downloadList(plan)}>Download the full list (CSV)</button>
+              </div>
               <div className="migrate__table" role="region" aria-label="Files to copy" tabIndex={0}>
                 <table>
                   <thead><tr><th scope="col">Copy</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Size</th></tr></thead>
