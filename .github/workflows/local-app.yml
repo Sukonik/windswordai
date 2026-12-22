@@ -5,6 +5,11 @@ name: WindSwordAI Local app
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_tag:
+        description: "Optional: publish a public Release with this tag name (for example local-v0.1.0)"
+        required: false
+        default: ""
   push:
     tags: ["local-v*"]
 
@@ -32,7 +37,7 @@ jobs:
       - name: Build the app
         run: node scripts/build-app.mjs
         env:
-          WINDSWORD_APP_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '0.0.0-dev' }}
+          WINDSWORD_APP_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || inputs.publish_tag || '0.0.0-dev' }}
 
       - name: Smoke test (start it, check it serves the app and the folder tools, quit it)
         shell: bash
@@ -70,7 +75,7 @@ jobs:
           retention-days: 30
 
   release:
-    if: github.ref_type == 'tag'
+    if: github.ref_type == 'tag' || inputs.publish_tag != ''
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -81,5 +86,6 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.publish_tag }}
         run: |
-          gh release create "${{ github.ref_name }}" dist/*.zip --repo "${{ github.repository }}" --title "WindSwordAI Local ${{ github.ref_name }}" --notes "Unsigned preview build. Mac - unzip, then right-click the app and choose Open the first time. Windows - choose More info, then Run anyway. Your files are only copied, never changed."
+          gh release create "$TAG" dist/*.zip --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "WindSwordAI Local $TAG" --notes "Unsigned preview build. Mac - unzip, then right-click the app and choose Open the first time. Windows - choose More info, then Run anyway. Your files are only copied, never changed. Built and start-tested by GitHub Actions; not yet hand-tested on a real Mac."
