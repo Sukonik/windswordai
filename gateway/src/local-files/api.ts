@@ -66,10 +66,15 @@ export function createLocalFilesApi(opts: LocalApiOptions) {
   const allowed = new Set(opts.allowedOrigins ?? []);
   const pick = opts.picker ?? pickFolder;
 
+  const skippedByReason = (plan: Plan) => {
+    const out: Record<string, number> = {};
+    for (const k of plan.skipped) { const r = k.reason.startsWith("unreadable folder") ? "unreadable folder" : k.reason; out[r] = (out[r] ?? 0) + 1; }
+    return out;
+  };
   const summary = (id: string, plan: Plan) => {
     const by = { pending: 0, approved: 0, excluded: 0 };
     for (const r of plan.rows) by[r.approval_status]++;
-    return { id, source_root: plan.source_root, folder_name: plan.folder_name, options: plan.options, totals: plan.totals, approval: by, skipped: plan.skipped.slice(0, 200), skipped_count: plan.skipped.length, rows_truncated: plan.rows.length > MAX_ROWS_SENT, rows: plan.rows.slice(0, MAX_ROWS_SENT).map((r) => ({ id: r.id, from: r.source_relative_path, to_folder: r.suggested_folder, to_name: r.suggested_filename, size: r.size, status: r.approval_status })) };
+    return { id, source_root: plan.source_root, folder_name: plan.folder_name, options: plan.options, totals: plan.totals, approval: by, skipped: plan.skipped.slice(0, 5000), skipped_count: plan.skipped.length, skipped_by_reason: skippedByReason(plan), rows_truncated: plan.rows.length > MAX_ROWS_SENT, rows: plan.rows.slice(0, MAX_ROWS_SENT).map((r) => ({ id: r.id, from: r.source_relative_path, to_folder: r.suggested_folder, to_name: r.suggested_filename, size: r.size, status: r.approval_status })) };
   };
 
   const handle = async function handle(req: IncomingMessage, res: ServerResponse, pathname: string): Promise<boolean> {

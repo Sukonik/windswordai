@@ -51,7 +51,11 @@ try {
     await page.getByRole("button", { name: /Analyze/ }).click();
     await page.getByRole("heading", { name: /Plan: Smith Matter/ }).waitFor();
     check(`${t} Analyze copied nothing`, !existsSync(join(dest, "Smith Matter")));
-    check(`${t} the plan shows tidy names and skips system files`, (await page.getByText("Complaint FINAL v2.pdf").count()) === 1 && /1 item was skipped/.test(await page.locator(".migrate").innerText()));
+    check(`${t} the plan shows tidy names`, (await page.getByText("Complaint FINAL v2.pdf").count()) === 1);
+    const countText = await page.getByRole("group", { name: "Count check" }).innerText();
+    check(`${t} the count check adds up and names what was skipped`, /found 4 items/.test(countText) && /3 files ready/.test(countText) && /1 skipped: operating system file/.test(countText), countText);
+    await page.getByText("See every skipped item").click();
+    check(`${t} every skipped item is listed with its reason`, (await page.getByRole("region", { name: "Skipped items" }).innerText()).includes(".DS_Store"));
     await page.screenshot({ path: `review/screenshots/migrate-plan-${vp.tag}.png` });
 
     await page.getByLabel("Copy Pleadings/notes.txt").uncheck();
@@ -67,6 +71,25 @@ try {
     await page.getByRole("button", { name: "Undo this copy" }).click();
     await page.getByText(/Removed 2 copied files/).waitFor();
     check(`${t} Undo removes only the copied files and leaves the original alone`, !existsSync(join(folder, "Complaint FINAL v2.pdf")) && existsSync(join(src, "Complaint  FINAL_v2 .pdf")));
+    await ctx.close();
+  }
+  // A file that cannot be copied is named, with a plain reason, and the rest still copies.
+  {
+    const src2 = join(work, "Parent C", "Long Names"); mkdirSync(src2, { recursive: true });
+    writeFileSync(join(src2, "short.pdf"), "short"); writeFileSync(join(src2, `${"x".repeat(120)}.pdf`), "long");
+    let deep = join(work, "Parent D"); while (deep.length < 150) deep = join(deep, "a-long-folder-name-for-testing");
+    mkdirSync(deep, { recursive: true });
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const page = await ctx.newPage();
+    await page.goto(`${base}/migrate/`, { waitUntil: "networkidle" });
+    await page.getByLabel("Folder to copy").fill(src2); await page.getByLabel("Copy it into this folder").fill(deep);
+    await page.getByRole("button", { name: /Analyze/ }).click();
+    await page.getByRole("button", { name: /Approve and copy 2 files/ }).click();
+    await page.getByRole("heading", { name: /Copied, with some files to check/ }).waitFor();
+    const text = await page.locator(".migrate").innerText();
+    check("[fail case] one file copied and one could not be", /1 file copied/.test(text) && /1 could not be copied/.test(text), text.slice(0, 300));
+    check("[fail case] the file that failed is named with a plain reason", (await page.getByRole("region", { name: "Files not copied" }).innerText()).includes("too long (over 240 characters)"));
+    await page.screenshot({ path: "review/screenshots/migrate-failed-1440.png" });
     await ctx.close();
   }
   const trail = readFileSync(join(work, "state", "crab_trail.jsonl"), "utf8");
