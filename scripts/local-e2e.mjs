@@ -73,6 +73,25 @@ try {
     check(`${t} Undo removes only the copied files and leaves the original alone`, !existsSync(join(folder, "Complaint FINAL v2.pdf")) && existsSync(join(src, "Complaint  FINAL_v2 .pdf")));
     await ctx.close();
   }
+  // A file that cannot be copied is named, with a plain reason, and the rest still copies.
+  {
+    const src2 = join(work, "Parent C", "Long Names"); mkdirSync(src2, { recursive: true });
+    writeFileSync(join(src2, "short.pdf"), "short"); writeFileSync(join(src2, `${"x".repeat(120)}.pdf`), "long");
+    let deep = join(work, "Parent D"); while (deep.length < 150) deep = join(deep, "a-long-folder-name-for-testing");
+    mkdirSync(deep, { recursive: true });
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const page = await ctx.newPage();
+    await page.goto(`${base}/migrate/`, { waitUntil: "networkidle" });
+    await page.getByLabel("Folder to copy").fill(src2); await page.getByLabel("Copy it into this folder").fill(deep);
+    await page.getByRole("button", { name: /Analyze/ }).click();
+    await page.getByRole("button", { name: /Approve and copy 2 files/ }).click();
+    await page.getByRole("heading", { name: /Copied, with some files to check/ }).waitFor();
+    const text = await page.locator(".migrate").innerText();
+    check("[fail case] one file copied and one could not be", /1 file copied/.test(text) && /1 could not be copied/.test(text), text.slice(0, 300));
+    check("[fail case] the file that failed is named with a plain reason", (await page.getByRole("region", { name: "Files not copied" }).innerText()).includes("too long (over 240 characters)"));
+    await page.screenshot({ path: "review/screenshots/migrate-failed-1440.png" });
+    await ctx.close();
+  }
   const trail = readFileSync(join(work, "state", "crab_trail.jsonl"), "utf8");
   check("the audit trail recorded classify, copy and rollback events", /"classified"/.test(trail) && /"copied"/.test(trail) && /"rolled_back"/.test(trail));
   check("gateway output never printed folder contents", !/complaint|answer bytes/i.test(log));

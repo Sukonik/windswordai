@@ -2,10 +2,20 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useGateway } from "@/components/GatewayProvider";
-import { LocalError, createLocalClient, type ApplyResultView, type JobView, type PlanView } from "@/lib/gateway/local";
+import { LocalError, createLocalClient, explainReason, type ApplyResultView, type JobView, type PlanView } from "@/lib/gateway/local";
 
 const fmtBytes = (n: number) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : n < 1073741824 ? `${(n / 1048576).toFixed(1)} MB` : `${(n / 1073741824).toFixed(2)} GB`);
 const SHOWN = 200;
+
+/** What happened to every file, with reasons, as a CSV. */
+function downloadResults(r: ApplyResultView) {
+  const cell = (v: string | number | null) => { let t = String(v ?? ""); if (/^[=+\-@\t\r]/.test(t)) t = `'${t}`; return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+  const lines = [["result", "original", "copied to", "reason"], ...r.rows.map((x) => [x.status, x.source_relative_path, x.destination_path, x.status === "success" || x.status === "not_approved" ? "" : explainReason(x.reason)])];
+  const blob = new Blob([`${lines.map((l) => l.map(cell).join(",")).join("\n")}\n`], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "copy-results.csv"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 
 /** A plain CSV of every planned file and every skipped item, so the counts can be checked against Finder or Explorer. */
 function downloadList(plan: PlanView) {
@@ -208,7 +218,16 @@ export function MigratePage() {
                 {result.failed > 0 && <li><strong>{result.failed}</strong> could not be copied</li>}
                 {result.skipped_not_approved > 0 && <li><strong>{result.skipped_not_approved}</strong> not approved</li>}
               </ul>
+              {result.rows.some((r) => r.status === "failed" || r.status === "review") && (
+                <div className="migrate__table" role="region" aria-label="Files not copied" tabIndex={0}>
+                  <table>
+                    <thead><tr><th scope="col">File not copied</th><th scope="col">Why</th></tr></thead>
+                    <tbody>{result.rows.filter((r) => r.status === "failed" || r.status === "review").map((r) => <tr key={r.id}><td>{r.source_relative_path}</td><td>{explainReason(r.reason)}</td></tr>)}</tbody>
+                  </table>
+                </div>
+              )}
               <p className="sheet__note">New folder: <code>{result.destination_folder}</code><br />Your original folder was not changed.</p>
+              <button type="button" className="link-button" onClick={() => downloadResults(result)}>Download what happened to every file (CSV)</button>
               <div className="btn-row"><button type="button" className="btn btn--danger" onClick={undo} disabled={busy !== ""}>{busy === "undo" ? "Removing…" : "Undo this copy"}</button></div>
             </div>
           )}

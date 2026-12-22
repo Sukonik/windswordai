@@ -35,3 +35,16 @@ export function createLocalClient(baseUrl: string) {
     rollback: (runId: string, destinationFolder: string) => call<{ rolled_back: number; skipped_changed: number; skipped_missing: number }>("POST", `/v1/local/runs/${runId}/rollback`, { destination_folder: destinationFolder }),
   };
 }
+
+/** Plain-words reasons for a file that was not copied. The raw reason is kept for anything unrecognised. */
+export function explainReason(reason: string): string {
+  if (reason === "path_too_long") return "The new file path would be too long (over 240 characters). Choose a destination closer to the top of a drive, or shorten the folder or file names.";
+  if (reason === "source_unreadable") return "The original could not be read. On a Mac, allow WindSwordAI Local under System Settings, Privacy & Security, Files and Folders (or Full Disk Access), then try again.";
+  if (reason === "source_missing") return "The original disappeared before it could be copied.";
+  if (reason === "source_changed_since_analyze") return "The original changed after Analyze, so it was not copied. Analyze again to include the new version.";
+  if (reason.startsWith("destination_escapes_approved_root")) return "Blocked for safety: the new location would be outside the destination folder.";
+  if (reason.startsWith("destination not writable")) return "The destination folder could not be written to. Check its permissions.";
+  if (reason.startsWith("insufficient free space")) return "There is not enough free space at the destination.";
+  if (reason.startsWith("verification failed")) return "The copy did not match the original, so it was removed. Nothing bad was left behind; try this file again.";
+  return reason ? `Could not be copied: ${reason}` : "Could not be copied.";
+}

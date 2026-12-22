@@ -125,3 +125,27 @@ test("the count check names every skipped item and why, so the totals can be rec
   assert.deepEqual(plan.skipped_by_reason, { "operating system file": 2, "shortcut/symlink: not followed": 1 });
   assert.deepEqual(plan.skipped.map((k) => k.path).sort(), [".DS_Store", "Thumbs.db", "alias.pdf"]);
 });
+
+test("a file that cannot be copied is reported with its path and a reason, and everything else still copies", async (t) => {
+  const { explainReason } = await import("../lib/gateway/local.ts");
+  const w = await world(); t.after(w.close);
+  // A destination parent deep enough that the longest file name pushes the new path over the 240-character safety limit.
+  let deep = w.dest; while (deep.length < 150) deep = join(deep, "a-long-folder-name-for-testing");
+  mkdirSync(deep, { recursive: true });
+  const longName = `${"x".repeat(120)}.pdf`;
+  writeFileSync(join(w.src, longName), "long");
+  const c = await w.csrf();
+  const plan = (await w.call("POST", "/v1/local/plan", { source: w.src }, { csrf: c })).json;
+  await w.call("POST", `/v1/local/plans/${plan.id}/approve`, { rows: "all" }, { csrf: c });
+  const started = await w.call("POST", `/v1/local/plans/${plan.id}/apply`, { destination: deep }, { csrf: c });
+  const job = await waitJob(w, started.json.job);
+  assert.equal(job.state, "done");
+  assert.equal(job.result.copied, 2, "the short files still copy");
+  assert.equal(job.result.failed, 1);
+  const bad = job.result.rows.find((r) => r.status === "failed");
+  assert.equal(bad.source_relative_path, longName);
+  assert.equal(bad.reason, "path_too_long");
+  assert.match(explainReason(bad.reason), /too long \(over 240 characters\)/);
+  assert.match(explainReason("source_unreadable"), /System Settings/);
+  assert.match(explainReason("weird new reason"), /weird new reason/);
+});
