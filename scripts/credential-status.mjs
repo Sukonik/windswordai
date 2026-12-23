@@ -7,8 +7,15 @@ import { runCheck } from "./check-google-credentials.mjs";
  * .github/workflows/credential-status.yml (a test keeps the two in sync).
  * `check` is optional; without it we only report configured / missing.
  */
+/** Can this token read the private BlackBowAI repository? (Status only: nothing from the response is kept or printed.) */
+export async function checkBbaiToken(env, fetchImpl = fetch) {
+  const res = await fetchImpl("https://api.github.com/repos/Sukonik/blackbowai9", { headers: { authorization: `Bearer ${env.BBAI_READ_TOKEN}`, accept: "application/vnd.github+json", "user-agent": "windsword-credential-check" }, signal: AbortSignal.timeout(15_000) });
+  return { ok: res.ok };
+}
+
 export const CREDENTIALS = [
   { name: "WINDSWORD_GOOGLE_CLIENT_SECRET", label: "Google Sign-In client secret", check: (env) => runCheck(env) },
+  { name: "BBAI_READ_TOKEN", label: "Read access to the private BlackBowAI repo (desktop app builds)", check: (env) => checkBbaiToken(env) },
   { name: "OPENAI_API_KEY", label: "OpenAI API key" },
   { name: "ANTHROPIC_API_KEY", label: "Anthropic API key" },
   { name: "GEMINI_API_KEY", label: "Gemini API key" },

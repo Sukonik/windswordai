@@ -46,3 +46,17 @@ test("the workflow passes exactly the canonical names (keeps registry and workfl
   assert.doesNotMatch(y, /pull_request|push:/);
   assert.match(y, /permissions:\s*\n\s*contents: read/);
 });
+
+test("BBAI_READ_TOKEN: PASS when GitHub lets it read the private repo, FAIL when not, and the token is never in the output", async () => {
+  const { checkBbaiToken } = await import("../scripts/credential-status.mjs");
+  const TOKEN = "github_pat_fake_token_for_tests_only_123";
+  let seen;
+  const ok = await checkBbaiToken({ BBAI_READ_TOKEN: TOKEN }, async (url, init) => { seen = { url, auth: init.headers.authorization }; return { ok: true }; });
+  assert.equal(ok.ok, true);
+  assert.equal(seen.url, "https://api.github.com/repos/Sukonik/blackbowai9");
+  assert.equal(seen.auth, `Bearer ${TOKEN}`);
+  assert.equal((await checkBbaiToken({ BBAI_READ_TOKEN: TOKEN }, async () => ({ ok: false }))).ok, false);
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: true });
+  try { const rows = await credentialStatus({ BBAI_READ_TOKEN: TOKEN }); const row = rows.find((r) => r.name === "BBAI_READ_TOKEN"); assert.equal(row.result, "PASS ✓"); assert.ok(!formatStatus(rows).includes(TOKEN)); } finally { globalThis.fetch = realFetch; }
+});
