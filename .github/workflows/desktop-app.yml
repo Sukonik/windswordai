@@ -1,0 +1,161 @@
+# WindSwordAI desktop app = the existing BlackBowAI app (Tauri shell + Python engine) with the WindSwordAI skin on top.
+# BlackBowAI stays the single source of truth: this workflow checks it out at a pinned commit, applies desktop/skin,
+# freezes the Python engine, and builds the Mac app. Run it: Actions -> "WindSwordAI desktop app" -> Run workflow.
+name: WindSwordAI desktop app
+
+on:
+  workflow_dispatch:
+    inputs:
+      bbai_ref:
+        description: "BlackBowAI commit to build (default: the pinned integration commit)"
+        required: false
+        default: "e07ac6d8a049af9979b081ee60541024dac11b61"
+      publish_tag:
+        description: "Optional: publish a public Release with this tag name (for example desktop-v0.2.0)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, label: mac-apple-silicon }
+          - { os: macos-15-intel, label: mac-intel }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      WINDSWORD_DESKTOP_VERSION: ${{ inputs.publish_tag != '' && inputs.publish_tag || '0.2.0' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out BlackBowAI (pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: Sukonik/blackbowai9
+          ref: ${{ inputs.bbai_ref }}
+          path: bbai
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Apply the WindSwordAI skin
+        run: |
+          node -e "const v=process.env.WINDSWORD_DESKTOP_VERSION.replace(/^desktop-v/,''); require('fs').appendFileSync(process.env.GITHUB_ENV, 'WINDSWORD_DESKTOP_VERSION='+v+'\n')"
+          node desktop/skin/apply.mjs bbai --platform mac
+
+      - name: Build the app icon from the WindSwordAI stone tile
+        run: |
+          npm ci
+          node desktop/skin/make-icon.mjs build/windsword-icon-1024.png
+
+      - name: Install the engine's dependencies
+        env:
+          SETUPTOOLS_USE_DISTUTILS: stdlib
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi "uvicorn[standard]" python-docx PyMuPDF requests pandas openpyxl pyinstaller \
+            pytesseract scikit-learn datasketch python-pptx "psutil>=5.9" \
+            "extract-msg==0.56.1" "msoffcrypto-tool>=5.4" "rawpy>=0.27"
+
+      - name: Freeze the engine (PyInstaller)
+        working-directory: bbai/backend
+        run: >
+          pyinstaller --onefile --name blackbowai-backend
+          --distpath dist --workpath build --specpath .
+          --exclude-module cryptography
+          --hidden-import fitz --hidden-import pymupdf --collect-all pymupdf --collect-all fitz
+          --hidden-import pytesseract --hidden-import psutil
+          --hidden-import sklearn --hidden-import sklearn.feature_extraction.text
+          --collect-all datasketch
+          --hidden-import docx --hidden-import pptx --hidden-import openpyxl
+          --hidden-import extract_msg --hidden-import rawpy
+          --collect-all msoffcrypto --collect-submodules authority_pack
+          desktop_main.py
+
+      - name: Smoke test the frozen engine
+        run: |
+          chmod +x bbai/backend/dist/blackbowai-backend
+          bbai/backend/dist/blackbowai-backend > engine.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8756/api/system-check > system-check.json 2>/dev/null && break; sleep 2; done
+          cat system-check.json || { echo "engine never answered"; cat engine.log; exit 1; }
+          grep -q '"fitz":true' system-check.json
+          pkill -f blackbowai-backend || true
+
+      - name: Place the engine where Tauri expects it, and make the Mac icons
+        run: |
+          TRIPLE=$(rustc -vV | sed -n 's/^host: //p')
+          mkdir -p bbai/desktop/src-tauri/binaries
+          cp bbai/backend/dist/blackbowai-backend "bbai/desktop/src-tauri/binaries/blackbowai-backend-$TRIPLE"
+          cd bbai/desktop && npm ci && npx tauri icon ../../build/windsword-icon-1024.png
+
+      - name: Build the Mac app (Tauri)
+        working-directory: bbai/desktop
+        run: npx tauri build --bundles app,dmg
+
+      - name: Start the built app and check its engine comes up
+        continue-on-error: true
+        run: |
+          APP=$(ls -d bbai/desktop/src-tauri/target/release/bundle/macos/*.app | head -1)
+          echo "App: $APP"; ls "$APP/Contents/MacOS"
+          codesign -dv "$APP" 2>&1 | head -5 || true
+          EXE="$APP/Contents/MacOS/$(ls "$APP/Contents/MacOS" | grep -v blackbowai-backend | head -1)"
+          "$EXE" > app.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8756/api/system-check >/dev/null 2>&1 && echo "ENGINE UP after ${i}s" && break; sleep 2; done
+          curl -fsS http://127.0.0.1:8756/api/system-check >/dev/null
+          pkill -f "$APP" || true; pkill -f blackbowai-backend || true
+
+      - name: Collect the downloads
+        if: always()
+        run: |
+          mkdir -p dist
+          NAME="WindSwordAI-${{ matrix.label }}"
+          DMG=$(ls bbai/desktop/src-tauri/target/release/bundle/dmg/*.dmg 2>/dev/null | head -1 || true)
+          [ -n "$DMG" ] && cp "$DMG" "dist/$NAME.dmg"
+          APP=$(ls -d bbai/desktop/src-tauri/target/release/bundle/macos/*.app 2>/dev/null | head -1 || true)
+          [ -n "$APP" ] && ditto -c -k --keepParent "$APP" "dist/$NAME.zip"
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: WindSwordAI-${{ matrix.label }}
+          path: dist/*
+          if-no-files-found: warn
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ matrix.label }}
+          path: |
+            engine.log
+            app.log
+            system-check.json
+          if-no-files-found: ignore
+
+  release:
+    if: inputs.publish_tag != ''
+    needs: build-mac
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: WindSwordAI-*
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.publish_tag }}
+        run: |
+          gh release create "$TAG" dist/* --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "WindSwordAI $TAG" --notes "Unsigned preview of the WindSwordAI desktop app (the BlackBowAI engine with the WindSwordAI skin). Mac: open the .dmg, drag the app to Applications, then System Settings, Privacy and Security, Open Anyway the first time. Your files are only copied, never changed."

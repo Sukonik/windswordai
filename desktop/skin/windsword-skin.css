@@ -1,0 +1,21 @@
+/* WindSwordAI skin for the BlackBowAI app: steel / graphite surfaces with electric blue, instead of black and gold.
+   Loaded after styles.css, so these simply override its design tokens. Nothing here changes behavior. */
+:root {
+  /* Cool graphite surfaces and soft-gray text (BBAI's are warm brown-black and parchment). */
+  --ink-900: #0b0e13; --ink-800: #12171f; --ink-700: #171d27; --ink-600: #202834;
+  --line: rgba(168, 194, 218, .22); --line-soft: rgba(168, 194, 218, .12);
+  --paper-100: #eef3f8; --paper-300: #a9b6c4; --paper-500: #75849a;
+  /* The metallic gold gradient (brand mark, "Start Migration", progress ring) becomes blue steel. */
+  --gold-metallic: linear-gradient(135deg, #16314f 0%, #2f6fbd 22%, #9fd0ff 44%, #ffffff 50%, #9fd0ff 56%, #2f6fbd 76%, #16314f 100%);
+  --gold-metallic-conic: conic-gradient(from 0deg, #16314f, #9fd0ff, #2f6fbd, #16314f);
+  --brand-gold-fixed: #4f8fe0; --brand-gold-fixed-bright: #8ec2f7; --brand-gold-fixed-dim: #16283f;
+}
+/* Sapphire Night is the default. These match its tokens so the first paint is already blue (the theme script sets the attribute). */
+:root:not([data-theme]) { --accent-primary: #4f8fe0; --accent-secondary: #8ec2f7; --accent-soft: #16283f; --focus-ring: #5b97e3; --surface-highlight: #16283f; }
+
+/* Brand mark */
+.brand-mark img { display: block; height: 36px; width: auto; }
+.brand-mark { width: auto; }
+
+/* Radar is not part of WindSwordAI. Hidden, not removed, so nothing in BBAI's scripts breaks. */
+[data-view="radar"], #view-radar, #nav-radar-badge, .radar-card, [data-tool="radar"] { display: none !important; }
