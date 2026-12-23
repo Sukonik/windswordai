@@ -11,3 +11,5 @@ Run: Actions, **WindSwordAI desktop app**, Run workflow. To publish a download p
 
 Unsigned: on first open, System Settings, Privacy and Security, **Open Anyway**.
 Not yet: bundled OCR tools on Mac (Tesseract and qpdf are detected, with BBAI's own install guidance), Windows build from here (BlackBowAI already builds its own Windows installer), signing and notarizing.
+
+BlackBowAI is a private repository, so the build needs a read-only token saved as the repository secret `BBAI_READ_TOKEN` (GitHub, Settings, Secrets and variables, Actions). Check it with Actions, **Credential status**.

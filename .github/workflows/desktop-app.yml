@@ -39,6 +39,7 @@ jobs:
           repository: Sukonik/blackbowai9
           ref: ${{ inputs.bbai_ref }}
           path: bbai
+          token: ${{ secrets.BBAI_READ_TOKEN }}
 
       - uses: actions/setup-python@v5
         with:
